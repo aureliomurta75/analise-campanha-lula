@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise Estratégica — Discursos Presidente Lula (2023-2026)</title>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #FFF5F5;
+            color: #1A1A1A;
+            line-height: 1.6;
+        }
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #B71C1C 0%, #ED1C24 60%, #D32F2F 100%);
+            color: #FFFFFF;
+            padding: 24px 40px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            box-shadow: 0 4px 20px rgba(183,28,28,0.3);
+        }
+        .header .logo { width: 120px; height: auto; flex-shrink: 0; }
+        .header .logo svg { width: 120px; height: auto; }
+        .header h1 { font-size: 26px; font-weight: 700; }
+        .header .subtitle { font-size: 14px; opacity: 0.9; margin-top: 4px; }
+
+        /* NAV */
+        .nav {
+            background: #B71C1C;
+            padding: 10px 40px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .nav a {
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .nav a:hover { background: rgba(255,255,255,0.2); }
+
+        /* MAIN */
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+
+        /* KPI CARDS */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        .kpi {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border-top: 4px solid #ED1C24;
+        }
+        .kpi .number { font-size: 32px; font-weight: 800; color: #ED1C24; }
+        .kpi .label { font-size: 13px; color: #666; margin-top: 4px; }
+
+        /* SECTIONS */
+        .section {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .section h2 {
+            font-size: 20px;
+            color: #B71C1C;
+            margin-bottom: 6px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #FFCDD2;
+        }
+        .section .insight {
+            background: linear-gradient(90deg, #FFCDD240, transparent);
+            border-left: 4px solid #ED1C24;
+            padding: 12px 16px;
+            margin-top: 16px;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+            color: #333;
+        }
+        .section .insight strong { color: #B71C1C; }
+
+        /* CHART CONTAINER */
+        .chart { width: 100%; }
+
+        /* FOOTER */
+        .footer {
+            background: #B71C1C;
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+        .footer .logo-footer { width: 60px; margin-bottom: 8px; }
+        .footer .logo-footer svg { width: 60px; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header { padding: 16px 20px; }
+            .header h1 { font-size: 20px; }
+            .nav { padding: 8px 16px; }
+            .container { padding: 16px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo"><?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 999 532.5">
+  <!-- Generator: Adobe Illustrator 30.1.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 136)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #0b8fff;
+      }
+
+      .st1 {
+        isolation: isolate;
+      }
+
+      .st2 {
+        fill: #fff;
+      }
+
+      .st3 {
+        fill: #1a1a1a;
+        mix-blend-mode: multiply;
+        opacity: 0;
+      }
+
+      .st4 {
+        fill: #fcc200;
+      }
+
+      .st5 {
+        fill: #0b8f3b;
+      }
+    </style>
+  </defs>
+  <g class="st1">
+    <g id="Camada_1">
+      <g>
+        <g>
+          <path class="st2" d="M985.6,274.8c-8.9-14.8-21.1-25.6-36.7-32.4-15.6-6.8-33.6-9.4-54.2-7.9-17.5,1.3-33.1,5.3-47,11.9-9.5,4.5-17.7,9.8-24.9,15.8,2-8.7,4.5-16.9,7.4-24.7,9.1-23.9,22.9-44.7,41.6-62.2,18.7-17.5,42.9-32.7,72.7-45.5l-4.6-29.7c-51.4,5.2-95.5,19.2-132.5,42.1-37,22.8-65,50.4-84,82.7-19,32.3-28.5,65.5-28.5,99.5s6.2,55.3,18.5,77.1c12.3,21.8,30.1,38.2,53.2,49,23.1,10.8,50.4,15.1,81.9,12.7,31.2-2.3,58-9.7,80.6-22.1,22.6-12.4,39.9-28.3,51.9-47.7,12-19.4,18-40.5,18-63.3s-4.5-40.5-13.4-55.3ZM872.8,409.7c-5,10.4-12.8,16-23.4,16.8-7.2.5-13.1-2-17.7-7.6-4.6-5.6-8.3-16.1-11-31.5-2.7-15.4-4.1-37.2-4.1-65.4s.4-18.6,1.2-27.3c2.8-2.1,6-4,9.6-5.6,5.5-2.4,11.1-3.9,17-4.3,12.7-1,21.8,3.6,27.5,13.7,5.7,10.1,8.5,28.6,8.5,55.4s-2.5,45.5-7.4,55.8Z"/>
+          <path class="st2" d="M883.4,189c-.9-.2-2-.3-3.3-.2s-2.4.4-3.3.7-1.7,1.1-2.4,2c-.7,1-1.4,2.3-2,4.1l-9.7,28.6,9.5-.8,1.8-6.1,12.2-1,1.8,5.8,9.5-.8-9.7-27.1c-.6-1.7-1.3-3-2-3.8-.7-.9-1.5-1.4-2.4-1.7ZM876.3,209.6l3.8-12.6,3.8,12-7.5.6Z"/>
+          <path class="st2" d="M908.4,188.9c-.6-.8-1.3-1.3-2-1.6-.7-.3-1.5-.5-2.3-.4-1.4.1-2.5.7-3.4,1.7-.9,1-1.4,2.4-1.4,4.2v28.6l9-.7v-18.6l12.7,15.5h0c.7.9,1.4,1.4,2.3,1.8.9.4,1.8.5,2.7.4,1.5-.1,2.7-.7,3.6-1.7.9-1,1.4-2.3,1.4-4v-28.8l-9,.7v19.6l-13.6-16.6Z"/>
+          <path class="st2" d="M936.1,192.6c-1.5,2.7-2.2,5.8-2.2,9.1s.7,6.3,2.2,8.8c1.5,2.5,3.5,4.4,6.2,5.6,2.7,1.3,5.8,1.7,9.3,1.5,3.6-.3,6.6-1.3,9.3-2.9,2.6-1.7,4.7-3.9,6.1-6.6s2.1-5.8,2.1-9.2-.7-6.3-2.1-8.8c-1.4-2.5-3.4-4.4-6.1-5.6-2.6-1.2-5.7-1.7-9.3-1.4-3.6.3-6.7,1.3-9.3,2.9-2.7,1.7-4.7,3.9-6.2,6.6ZM944.2,196.2c.7-1.4,1.6-2.5,2.9-3.3,1.3-.8,2.8-1.3,4.6-1.4,1.8-.1,3.3,0,4.5.7,1.2.6,2.1,1.5,2.8,2.8.6,1.3.9,2.9.9,4.8s-.3,3.5-.9,4.9-1.5,2.5-2.8,3.2c-1.2.8-2.7,1.2-4.5,1.4-1.8.1-3.3,0-4.6-.7-1.3-.6-2.2-1.5-2.9-2.8-.7-1.3-1-2.8-1-4.7s.3-3.5,1-4.9Z"/>
+          <path class="st2" d="M988.5,206.6c-.7.5-1.9.9-3.6,1-1.7.1-3.1-.1-4.1-.8s-1.6-1.8-1.6-3.4l-9.3.7c0,3.8,1.2,6.7,3.7,8.6,2.4,1.9,6.1,2.7,11.1,2.3,4.5-.4,8-1.6,10.5-3.7,2.5-2.1,3.7-4.9,3.7-8.4s-.5-3.8-1.4-4.9c-.9-1.2-2.2-2-3.9-2.6-1.7-.6-4-1.1-6.9-1.6-.2,0-.4,0-.7,0h0s0,0,0,0c-1.6-.3-2.7-.5-3.5-.8-.8-.3-1.3-.6-1.6-1-.3-.4-.5-.9-.5-1.5,0-.9.3-1.5,1-2s1.6-.8,2.9-.9c1.5-.1,2.6.1,3.4.7.8.6,1.2,1.4,1.2,2.4l9-.7c0-2.1-.5-3.9-1.4-5.5-1-1.5-2.4-2.7-4.4-3.4-2-.8-4.5-1-7.6-.8-3.9.3-7.1,1.4-9.5,3.2-2.5,1.8-3.7,4.3-3.7,7.6s.5,4.1,1.4,5.4c.9,1.3,2.2,2.2,3.7,2.8,1.6.6,3.7,1.1,6.3,1.5.4,0,.8.1,1.2.2,1.7.3,2.9.6,3.8.9.8.3,1.4.6,1.7,1,.3.4.5.9.5,1.4,0,1-.4,1.7-1.1,2.2Z"/>
+        </g>
+        <path class="st2" d="M335.5,131.9c-.2-3.1-.5-6.2-.8-9.2-2.4-20.8-8.9-37.8-19.4-51.1-9.7-12.3-22.2-21.7-37.4-28.4-1.3-.6-2.6-1.1-3.9-1.6-5-2-10.3-3.7-15.8-5.1-24.4-6.2-53.5-8-87.4-5.5L0,43.9v372.1l89.5-6.8c26.5-2,48-25.1,48-51.7v-69.5l36.8-2.8c33-2.5,61.5-8.9,85.4-19.3,23.9-10.4,42.5-25.8,55.9-46.3,13.4-20.5,20.1-46.4,20.1-77.7s-.1-6.8-.3-10.1ZM231.9,146.3l-25.7,20.6c-2.5,2-3.4,5.3-2.4,8.3l10.2,30.5c2.3,6.8-5.3,12.6-11.3,8.7l-26.1-17c-2.7-1.8-6.3-1.6-8.9.4l-25.1,20.1c-5.8,4.7-14.2-1.1-11.9-8.2l9.4-29.5c1-3.2-.2-6.8-3.1-8.6l-25.3-16.5c-6.1-3.9-3.7-13.3,3.6-13.9l33-2.5c3.1-.2,5.7-2.3,6.6-5.3l10.1-31.8c2.2-7,12.1-7,14.4-.1l9.4,28.3c1.1,3.3,4.3,5.4,7.7,5.1l30.1-2.3c7.4-.6,11.1,8.8,5.3,13.4Z"/>
+        <path class="st3" d="M335.5,131.9l-61.5,4.6V41.6c1.3.5,2.6,1,3.9,1.6,15.2,6.7,27.7,16.1,37.4,28.4,10.6,13.3,17,30.3,19.4,51.1.3,3,.6,6.1.8,9.2Z"/>
+        <path class="st2" d="M392.1,115.5l-106,8V22.3L578.7.1c27.3-2.1,49.3,18.4,49.3,45.6v51.8l-106,8v270.9l-129.9,9.8V115.5Z"/>
+        <g>
+          <path class="st2" d="M166.8,342.3c2.4,1.2,5.3,1.7,8.5,1.4,3.2-.3,6-1.2,8.4-2.8,2.4-1.6,4.3-3.7,5.6-6.2,1.3-2.6,2-5.5,2-8.7s-.7-6-2-8.3c-1.3-2.4-3.2-4.1-5.6-5.3-2.4-1.2-5.2-1.6-8.4-1.4-3.2.3-6,1.2-8.5,2.7s-4.3,3.6-5.6,6.2c-1.3,2.6-2,5.5-2,8.6s.7,6,2,8.4c1.3,2.4,3.2,4.1,5.6,5.3ZM165.2,321.7c.9-1.9,2.3-3.5,4-4.6,1.7-1.1,3.8-1.8,6.1-2,2.3-.2,4.3.1,6,1s3,2.2,4,4c.9,1.8,1.4,3.9,1.4,6.5s-.5,4.8-1.4,6.7c-.9,1.9-2.2,3.4-4,4.5-1.7,1.1-3.7,1.8-6,1.9-2.3.2-4.3-.1-6.1-1s-3.1-2.1-4-3.9c-.9-1.8-1.4-3.9-1.4-6.5s.5-4.7,1.4-6.7Z"/>
+          <polygon class="st2" points="163.5 347.1 163.5 350.1 168.7 348.2 187.1 350.1 187.1 346.6 168.8 345.1 163.5 347.1"/>
+          <path class="st2" d="M201.7,339.8c1.9,1,4.4,1.4,7.6,1.2,3.2-.3,5.7-1.1,7.6-2.4,1.9-1.3,3.2-3.1,3.9-5.2.7-2.1,1.1-4.5,1.1-7.3v-18.4l-4.5.4v18c0,2.2-.2,4-.7,5.5-.5,1.5-1.3,2.8-2.5,3.7-1.2.9-2.8,1.5-4.9,1.7-2.1.2-3.7-.1-4.9-.9-1.2-.8-2.1-1.9-2.6-3.3-.5-1.5-.7-3.3-.7-5.4v-18l-4.5.4v18.4c0,2.8.4,5.1,1.1,7.1.8,2,2.1,3.5,4,4.5Z"/>
+          <path class="st2" d="M232.1,330.4l13.6-1.1,2.9,8.1,4.7-.4-10.8-28.3c-.3-.7-.6-1.3-.9-1.7-.4-.4-.7-.7-1.2-.8-.4-.1-.9-.2-1.5-.1s-1.1.2-1.6.4c-.4.2-.8.5-1.2,1-.4.5-.7,1.1-.9,1.9l-10.9,30.1,4.8-.4,2.9-8.5ZM239,310.6l5.4,15-10.9.9,5.5-15.9Z"/>
+          <path class="st2" d="M262.5,312.1l17.2,21.4h0c.5.6,1,1,1.5,1.3.5.2,1,.4,1.6.3.8,0,1.5-.4,2-.9.5-.6.7-1.3.7-2.2v-29.3l-4.5.4v25.1l-18-22.4c-.4-.5-.8-.9-1.2-1.1-.4-.2-.8-.3-1.3-.3-.7,0-1.3.3-1.8.8-.4.5-.7,1.2-.7,2.2v29.3l4.5-.4v-24.2Z"/>
+          <path class="st2" d="M311.9,331c2.7-1.2,4.9-3,6.7-5.5,1.8-2.5,2.7-5.8,2.7-9.8s-.9-6.9-2.7-9.1c-1.8-2.2-4.1-3.7-6.8-4.5-2.7-.8-5.6-1.1-8.6-.8l-9.6.8v31.8l9.6-.8c3-.2,5.9-.9,8.6-2.1ZM298.3,305.7l5.7-.5c2-.2,4,0,5.9.6,1.9.5,3.5,1.6,4.9,3.3,1.3,1.7,2,4,2,7s-.7,5.5-2,7.3c-1.3,1.8-2.9,3.2-4.9,4-1.9.8-3.9,1.3-5.9,1.5l-5.7.5v-23.6Z"/>
+          <path class="st2" d="M333,329c2.4,1.2,5.3,1.7,8.5,1.4,3.2-.3,6-1.2,8.4-2.8,2.4-1.6,4.3-3.7,5.6-6.2,1.3-2.6,2-5.5,2-8.7s-.7-6-2-8.3-3.2-4.1-5.6-5.3c-2.4-1.2-5.2-1.6-8.4-1.4-3.2.3-6,1.2-8.5,2.7s-4.3,3.6-5.6,6.2c-1.3,2.6-2,5.5-2,8.6s.7,6,2,8.4,3.2,4.1,5.6,5.3ZM331.4,308.4c.9-1.9,2.3-3.5,4-4.6s3.8-1.8,6.1-2c2.3-.2,4.3.1,6,1s3,2.2,4,4,1.4,3.9,1.4,6.5-.5,4.8-1.4,6.7c-.9,1.9-2.2,3.4-4,4.5s-3.7,1.8-6,1.9c-2.3.2-4.3-.1-6.1-1-1.7-.8-3.1-2.1-4-3.9-.9-1.8-1.4-3.9-1.4-6.5s.5-4.7,1.4-6.7Z"/>
+          <path class="st2" d="M166.8,387.8c2.4,1.2,5.3,1.7,8.5,1.4,3.2-.3,6-1.2,8.4-2.8,2.4-1.6,4.3-3.7,5.6-6.2,1.3-2.6,2-5.5,2-8.7s-.7-6-2-8.3c-1.3-2.4-3.2-4.1-5.6-5.3-2.4-1.2-5.2-1.6-8.4-1.4-3.2.3-6,1.2-8.5,2.7s-4.3,3.6-5.6,6.2c-1.3,2.6-2,5.5-2,8.6s.7,6,2,8.4c1.3,2.4,3.2,4.1,5.6,5.3ZM165.2,367.1c.9-1.9,2.3-3.5,4-4.6,1.7-1.1,3.8-1.8,6.1-2,2.3-.2,4.3.1,6,1s3,2.2,4,4c.9,1.8,1.4,3.9,1.4,6.5s-.5,4.8-1.4,6.7c-.9,1.9-2.2,3.4-4,4.5-1.7,1.1-3.7,1.8-6,1.9-2.3.2-4.3-.1-6.1-1s-3.1-2.1-4-3.9c-.9-1.8-1.4-3.9-1.4-6.5s.5-4.7,1.4-6.7Z"/>
+          <path class="st2" d="M208.5,386.1l4.5-.4v-10.8l9.2-.7c3.6-.3,6.4-1.4,8.5-3.4,2.1-2,3.1-4.6,3.1-8s-1-5.9-3.1-7.5c-2.1-1.7-4.9-2.4-8.5-2.1l-13.7,1.1v31.8ZM227.1,358.4c1.4,1,2,2.5,2,4.8s-.7,3.9-2,5c-1.4,1.2-3.3,1.8-5.7,2l-8.4.7v-13l8.4-.7c2.4-.2,4.3.2,5.7,1.1Z"/>
+          <path class="st2" d="M244.8,353c-2.4,1.6-4.3,3.6-5.6,6.2-1.3,2.6-2,5.5-2,8.6s.7,6,2,8.4c1.3,2.4,3.2,4.1,5.6,5.3,2.4,1.2,5.3,1.7,8.5,1.4,3.2-.3,6-1.2,8.4-2.8s4.3-3.7,5.6-6.2c1.3-2.6,2-5.5,2-8.7s-.7-6-2-8.3-3.2-4.1-5.6-5.3-5.2-1.7-8.4-1.4c-3.2.3-6,1.2-8.5,2.7ZM259.3,355.3c1.7.8,3,2.2,4,4,.9,1.8,1.4,3.9,1.4,6.5s-.5,4.8-1.4,6.7c-.9,1.9-2.2,3.4-4,4.5s-3.7,1.8-6,1.9-4.3-.1-6.1-1c-1.7-.8-3.1-2.1-4-3.9-.9-1.8-1.4-3.9-1.4-6.5s.5-4.7,1.4-6.7c.9-1.9,2.3-3.5,4-4.6,1.7-1.1,3.8-1.8,6.1-2s4.3.1,6,1Z"/>
+          <path class="st2" d="M285.1,375.4l-10.1-26.5-4.8.4,11.2,28.3c.3.8.6,1.4,1,1.8.3.4.7.7,1.1.8.4.1.9.2,1.5.1s1.1-.2,1.5-.4c.4-.2.8-.5,1.2-1,.4-.5.7-1.1,1-1.9l11.3-30.1-4.9.4-10.1,28.1Z"/>
+          <path class="st2" d="M331.1,368.8c1.3-2.6,2-5.5,2-8.7s-.7-6-2-8.3-3.2-4.1-5.6-5.3c-2.4-1.2-5.2-1.6-8.4-1.4-3.2.3-6,1.2-8.5,2.7s-4.3,3.6-5.6,6.2c-1.3,2.6-2,5.5-2,8.6s.7,6,2,8.4c1.3,2.4,3.2,4.1,5.6,5.3,2.4,1.2,5.3,1.7,8.5,1.4,3.2-.3,6-1.2,8.4-2.8,2.4-1.6,4.3-3.7,5.6-6.2ZM323.2,371.8c-1.7,1.1-3.7,1.8-6,1.9-2.3.2-4.3-.1-6.1-1-1.7-.8-3.1-2.1-4-3.9-.9-1.8-1.4-3.9-1.4-6.5s.5-4.7,1.4-6.7,2.3-3.5,4-4.6,3.8-1.8,6.1-2c2.3-.2,4.3.1,6,1,1.7.8,3,2.2,4,4s1.4,3.9,1.4,6.5-.5,4.8-1.4,6.7c-.9,1.9-2.2,3.4-4,4.5Z"/>
+          <path class="st2" d="M165.3,423.6l13.6-1.1,2.9,8.1,4.7-.4-10.8-28.3c-.3-.7-.6-1.3-.9-1.7-.4-.4-.7-.7-1.2-.8-.4-.1-.9-.2-1.5-.1s-1.1.2-1.6.4-.8.5-1.2,1c-.4.5-.7,1.1-.9,1.9l-10.9,30.1,4.8-.4,2.9-8.5ZM172.1,403.7l5.4,15-10.9.9,5.5-15.9Z"/>
+          <path class="st2" d="M187.5,414.2c0,3.2.7,6,2,8.4,1.3,2.4,3.2,4.1,5.6,5.3s5.3,1.7,8.5,1.4c2.8-.2,5.2-.9,7.4-2.1,2.2-1.2,4-2.8,5.4-4.7,1.4-2,2.4-4.2,2.9-6.7l-4.7.4c-.7,2.6-2,4.7-3.9,6.4-1.9,1.6-4.3,2.5-7.1,2.7-2.3.2-4.3-.1-6-1s-3.1-2.1-4-3.9c-.9-1.8-1.4-3.9-1.4-6.5s.5-4.7,1.4-6.7c.9-1.9,2.3-3.5,4-4.6,1.7-1.1,3.7-1.8,6-2,2.8-.2,5.1.3,7.1,1.6,1.9,1.3,3.2,3.2,3.9,5.8l4.7-.4c-.5-2.4-1.5-4.5-2.9-6.3-1.4-1.8-3.2-3.1-5.4-3.9-2.2-.9-4.7-1.2-7.4-1-3.2.3-6,1.2-8.5,2.7s-4.3,3.6-5.6,6.2c-1.3,2.6-2,5.5-2,8.6Z"/>
+          <path class="st2" d="M249.8,403c0-2-.4-3.7-1.3-5-.9-1.4-2.1-2.4-3.8-3-1.7-.6-3.7-.9-6-.7l-13.7,1.1v31.8l4.5-.4v-12.7l7.5-.6,8.1,12.1,5.2-.4-8.4-12.3c2-.5,3.7-1.4,5-2.7,1.9-1.8,2.9-4.2,2.9-7.2ZM243.4,407.7c-1.2,1-2.8,1.6-4.8,1.7l-9.1.7v-11.2l9.1-.7c2-.2,3.6.2,4.8,1.1,1.2.9,1.8,2.3,1.8,4.1s-.6,3.2-1.8,4.2Z"/>
+          <path class="st2" d="M278.1,418.8l-17.2,1.4v-10.2l15.3-1.2v-3.9l-15.3,1.2v-9.5l17.2-1.4v-4.1l-21.7,1.7v28.9c0,.8.3,1.5.8,2s1.2.7,2,.6l18.9-1.5v-4.1Z"/>
+          <path class="st2" d="M294,389.8l-9.6.8v31.8l9.6-.8c3-.2,5.9-.9,8.6-2.1s4.9-3,6.7-5.5c1.8-2.5,2.7-5.8,2.7-9.8s-.9-6.9-2.7-9.1c-1.8-2.2-4.1-3.7-6.8-4.5-2.7-.8-5.6-1.1-8.6-.8ZM305.4,397.8c1.3,1.7,2,4,2,7s-.7,5.5-2,7.3c-1.3,1.8-2.9,3.2-4.9,4-1.9.8-3.9,1.3-5.9,1.5l-5.7.5v-23.6l5.7-.5c2-.2,4,0,5.9.6s3.5,1.6,4.9,3.3Z"/>
+          <polygon class="st2" points="318.6 415.7 318.6 419.7 323.1 419.3 323.1 415.4 323.1 391.5 323.1 387.5 318.6 387.9 318.6 391.8 318.6 415.7"/>
+          <polygon class="st2" points="352.3 385.2 329 387 329 391.1 338.4 390.4 338.4 418.1 342.9 417.7 342.9 390 352.3 389.3 352.3 385.2"/>
+          <path class="st2" d="M355.2,416.7l2.9-8.5,13.6-1.1,2.9,8.1,4.7-.4-10.8-28.3c-.3-.7-.6-1.3-.9-1.7-.4-.4-.7-.7-1.2-.8-.4-.1-.9-.2-1.5-.1-.6,0-1.1.2-1.6.4-.4.2-.8.5-1.2,1-.4.5-.7,1.1-.9,1.9l-10.9,30.1,4.8-.4ZM365,388.3l5.4,15-10.9.9,5.5-15.9Z"/>
+          <path class="st2" d="M192.9,439.4c-3.3-1.6-7.2-2.2-11.7-1.8s-8.4,1.6-11.8,3.7c-3.4,2.1-6,4.9-7.8,8.3-1.8,3.4-2.8,7.3-2.8,11.5s.9,8,2.8,11.1c1.8,3.1,4.4,5.5,7.8,7.1,3.4,1.6,7.3,2.2,11.8,1.8s8.4-1.6,11.7-3.7c3.3-2.1,5.9-4.9,7.6-8.3,1.8-3.5,2.7-7.3,2.7-11.6s-.9-7.9-2.7-11.1c-1.8-3.1-4.3-5.5-7.6-7.1ZM190.4,464.8c-.8,1.7-1.9,3.1-3.5,4.1-1.5,1-3.4,1.5-5.7,1.7-2.2.2-4.2-.1-5.8-.8-1.6-.7-2.8-1.9-3.7-3.5-.8-1.6-1.3-3.6-1.3-6s.4-4.5,1.3-6.2c.8-1.8,2.1-3.1,3.7-4.1,1.6-1,3.5-1.6,5.8-1.8,2.2-.2,4.1.1,5.7.9,1.5.7,2.7,1.9,3.5,3.5.8,1.6,1.2,3.6,1.2,6.1s-.4,4.4-1.2,6.2Z"/>
+          <path class="st2" d="M223,477.3l22.5-1.8c3.2-.3,5.8-1,8-2.3,2.2-1.3,3.8-2.9,4.9-5,1.1-2,1.6-4.3,1.6-6.7s-1-6-2.9-7.8c-1.3-1.2-3.1-2-5.4-2.5,1.9-.6,3.4-1.5,4.3-2.5,1.4-1.6,2.1-3.6,2.1-6s-1.3-5.6-3.8-7.3c-2.5-1.7-6.3-2.3-11.3-1.9l-20.3,1.6v42.4ZM234.3,443.4l7.2-.6c2-.2,3.4,0,4.1.6.8.6,1.1,1.3,1.1,2.3s-.4,2-1.1,2.7-2.1,1.1-4.2,1.3l-7.2.6v-6.9ZM234.3,458.3l7.6-.6c2.4-.2,4.1,0,5.1.7,1,.6,1.5,1.7,1.5,3s-.5,2.4-1.5,3.2c-1,.8-2.7,1.3-5.1,1.5l-7.6.6v-8.5Z"/>
+          <path class="st2" d="M313.6,470l2.3-7.7,15.4-1.2,2.3,7.3,12-1-12.2-34.1c-.8-2.1-1.6-3.7-2.5-4.8-.9-1.1-1.9-1.8-3.1-2.1-1.1-.3-2.5-.4-4.2-.3-1.7.1-3.1.4-4.2.9-1.1.5-2.1,1.4-3.1,2.6-.9,1.2-1.8,3-2.5,5.2l-12.1,35.8-8.4-14.6c1.3-.7,2.5-1.5,3.5-2.4,2.9-2.7,4.4-6.3,4.4-10.7s-.7-5.6-2-7.7c-1.3-2-3.2-3.5-5.7-4.4-2.5-.9-5.5-1.2-9-.9l-19.3,1.5v42.4l11.4-.9v-13.9l4.9-.4,7.4,13.3,12.7-1h0s12-1,12-1ZM276.7,440.3l6.5-.5c2.1-.2,3.7.1,4.8.8,1.1.7,1.6,1.9,1.6,3.6s-.5,2.9-1.6,3.7c-1.1.9-2.7,1.4-4.8,1.6l-6.5.5v-9.7ZM323.6,436.6l4.7,15.1-9.5.8,4.7-15.8Z"/>
+          <path class="st2" d="M380.9,445.1c-1.2-1.5-2.8-2.6-4.9-3.3-2.1-.7-5-1.4-8.7-2-.3,0-.6,0-.8-.1h0s0,0,0,0c-2-.3-3.4-.7-4.4-1-1-.3-1.7-.7-2.1-1.2s-.6-1.1-.6-1.9c0-1.1.4-1.9,1.2-2.5.8-.6,2-1,3.6-1.1,1.9-.2,3.3.1,4.3.9,1,.7,1.5,1.7,1.5,3l11.3-.9c0-2.7-.6-5-1.8-6.9-1.2-1.9-3.1-3.4-5.6-4.3-2.5-.9-5.7-1.3-9.6-1-4.9.4-8.9,1.7-12,4-3.1,2.3-4.6,5.5-4.6,9.5s.6,5.2,1.7,6.8c1.2,1.6,2.7,2.8,4.7,3.5,2,.7,4.6,1.3,8,1.9.5,0,1,.2,1.5.2,2.1.4,3.7.7,4.8,1.1,1.1.4,1.8.8,2.2,1.3.4.5.6,1.1.6,1.8,0,1.2-.5,2.1-1.4,2.8-.9.7-2.4,1.1-4.5,1.2-2.2.2-3.9-.1-5.2-.9-1.3-.8-2-2.2-2-4.3l-11.7.9c0,4.8,1.5,8.4,4.6,10.8s7.7,3.3,14,2.9c5.7-.5,10.1-2,13.2-4.7,3.1-2.7,4.7-6.2,4.7-10.5s-.6-4.7-1.8-6.2Z"/>
+          <polygon class="st2" points="399.4 453.5 399.4 430.5 399.4 420.8 388 421.7 388 431.4 388 454.4 388 464.1 399.4 463.2 399.4 453.5"/>
+          <path class="st2" d="M434.4,450.1l-16.1,1.3v-32.1l-11.4.9v35c0,2.6.6,4.4,1.7,5.5,1.2,1.1,3,1.5,5.6,1.3l20.2-1.6v-10.3Z"/>
+          <path class="st2" d="M186.8,490.1c-.9-1.1-1.9-1.8-3.1-2.1-1.1-.3-2.5-.4-4.2-.3-1.7.1-3.1.4-4.2.9-1.1.5-2.1,1.4-3.1,2.6-.9,1.2-1.8,3-2.5,5.2l-12.2,36,12-1,2.3-7.7,15.4-1.2,2.3,7.3,12-1-12.2-34.1c-.8-2.1-1.6-3.7-2.5-4.8ZM174.8,513.9l4.7-15.8,4.7,15.1-9.5.8Z"/>
+          <path class="st2" d="M230.3,514.7c-1.8,1.4-4,2.3-6.8,2.5-2.2.2-4.2-.1-5.8-.8-1.6-.7-2.8-1.9-3.7-3.5s-1.3-3.6-1.3-6,.4-4.5,1.3-6.2c.8-1.8,2.1-3.1,3.7-4.1,1.6-1,3.5-1.6,5.8-1.8,2.8-.2,5,.2,6.8,1.4,1.8,1.2,2.9,3,3.5,5.4l11.8-.9c-.5-3.6-1.7-6.7-3.6-9.3-1.9-2.6-4.5-4.5-7.6-5.8-3.2-1.3-6.8-1.7-10.8-1.4-4.5.4-8.4,1.6-11.8,3.7-3.4,2.1-6,4.9-7.8,8.3-1.8,3.4-2.8,7.3-2.8,11.5s.9,8,2.8,11.1c1.8,3.1,4.4,5.5,7.8,7.1,3.4,1.6,7.3,2.2,11.8,1.8,4-.3,7.6-1.4,10.8-3.1,3.1-1.8,5.7-4.1,7.6-7,1.9-2.9,3.2-6.1,3.7-9.8l-11.9.9c-.6,2.5-1.7,4.4-3.5,5.9Z"/>
+          <path class="st2" d="M282.5,482.2c-3.3-1.6-7.2-2.2-11.7-1.8s-8.4,1.6-11.8,3.7c-3.4,2.1-6,4.9-7.8,8.3-1.8,3.4-2.8,7.3-2.8,11.5s.9,8,2.8,11.1c1.8,3.1,4.4,5.5,7.8,7.1,3.4,1.6,7.3,2.2,11.8,1.8s8.4-1.6,11.7-3.7c3.3-2.1,5.9-4.9,7.6-8.3,1.8-3.5,2.7-7.3,2.7-11.6s-.9-7.9-2.7-11.1c-1.8-3.1-4.3-5.5-7.6-7.1ZM279.9,507.6c-.8,1.7-1.9,3.1-3.5,4.1-1.5,1-3.4,1.5-5.7,1.7-2.2.2-4.2-.1-5.8-.8-1.6-.7-2.8-1.9-3.7-3.5-.8-1.6-1.3-3.6-1.3-6s.4-4.5,1.3-6.2c.8-1.8,2.1-3.1,3.7-4.1,1.6-1,3.5-1.6,5.8-1.8,2.2-.2,4.1.1,5.7.9,1.5.7,2.7,1.9,3.5,3.5.8,1.6,1.2,3.6,1.2,6.1s-.4,4.4-1.2,6.2Z"/>
+          <path class="st2" d="M326.8,501.2l-17.1-20.9c-.8-.9-1.7-1.6-2.6-2.1-.9-.4-1.9-.6-2.9-.5-1.8.1-3.2.8-4.3,2.1-1.1,1.3-1.7,3-1.7,5.3v36.1l11.4-.9v-23.4l16,19.5v.2c1,.9,1.9,1.6,3.1,2,1.1.5,2.2.6,3.4.5,1.8-.1,3.3-.9,4.5-2.1,1.2-1.3,1.8-2.9,1.8-5v-36.3l-11.4.9v24.7Z"/>
+          <polygon class="st2" points="342.9 485.6 353.7 484.7 353.7 516.8 365.1 515.9 365.1 483.8 375.8 482.9 375.8 472.6 342.9 475.3 342.9 485.6"/>
+          <path class="st2" d="M380.5,507.3c0,2.1.7,3.9,2.1,5.1,1.4,1.3,3.1,1.8,5.2,1.7l23.2-1.9v-10.3l-19.1,1.5v-6.6l16.5-1.3v-8.8l-16.5,1.3v-6.4l19.1-1.5v-10.3l-30.5,2.4v35Z"/>
+          <path class="st2" d="M443.6,497.7c-1.8,1.4-4,2.3-6.8,2.5-2.2.2-4.2-.1-5.8-.8-1.6-.7-2.8-1.9-3.7-3.5s-1.3-3.6-1.3-6,.4-4.5,1.3-6.2c.8-1.8,2.1-3.1,3.7-4.1,1.6-1,3.5-1.6,5.8-1.8,2.8-.2,5,.2,6.8,1.4,1.8,1.2,2.9,3,3.5,5.4l11.8-.9c-.5-3.6-1.7-6.7-3.6-9.3-1.9-2.6-4.5-4.5-7.6-5.8-3.2-1.3-6.8-1.7-10.8-1.4-4.5.4-8.4,1.6-11.8,3.7-3.4,2.1-6,4.9-7.8,8.3-1.8,3.4-2.8,7.3-2.8,11.5s.9,8,2.8,11.1c1.8,3.1,4.4,5.5,7.8,7.1,3.4,1.6,7.3,2.2,11.8,1.8,4-.3,7.6-1.4,10.8-3.1,3.1-1.8,5.7-4.1,7.6-7,1.9-2.9,3.2-6.1,3.7-9.8l-11.9.9c-.6,2.5-1.7,4.4-3.5,5.9Z"/>
+          <path class="st2" d="M494.1,473.5v-10.3l-30.5,2.4v35c0,2.1.7,3.9,2.1,5.1,1.4,1.3,3.1,1.8,5.2,1.7l23.2-1.9v-10.3l-19.1,1.5v-6.6l16.5-1.3v-8.8l-16.5,1.3v-6.4l19.1-1.5Z"/>
+        </g>
+        <path class="st5" d="M598.9,402.3l-179.7,13.2v-32.7l182.6-250.3,95-7.1v228.5l48.2-2.9v40.1l-48.2,3.6v68.1l-61.3,4.6c-22.7,1.7-36.6-15.1-36.6-37.6v-27.3Z"/>
+        <polygon class="st4" points="419.2 385.5 600.4 371.8 602.1 132.9 419.2 385.5"/>
+        <path class="st0" d="M508.6,344.6c36.9-2.8,66.7-34.9,66.7-71.8s-13.8-45.8-34.2-55.7l-80.3,111c12.1,11.5,29,17.9,47.7,16.5Z"/>
+      </g>
+    </g>
+  </g>
+</svg></div>
+    <div>
+        <h1>Análise Estratégica dos Discursos Presidenciais</h1>
+        <div class="subtitle">507 discursos | 1.17 milhão de palavras | 2023 a 2026 | 1000 posts de redes sociais | 14.5M seguidores IG</div>
+    </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+    <a href="#resumo">Resumo</a>
+    <a href="#volume">Volume</a>
+    <a href="#temas">Temas</a>
+    <a href="#evolucao">Evolução</a>
+    <a href="#programas">Programas</a>
+    <a href="#segmentos">Segmentos</a>
+    <a href="#sentimento">Sentimento</a>
+    <a href="#palavras">Palavras</a>
+    <a href="#longos">Maiores</a>
+    <a href="#ia-tom">Tom</a><a href="#ia-promessas">Promessas</a><a href="#ia-frases">Frases</a><a href="#ia-publico">Público</a>
+    <a href="#redes-sociais" style="background:rgba(255,255,255,0.15);">Redes Sociais</a>
+    <a href="#analise-profunda" style="background:rgba(255,255,255,0.25); border:1px solid rgba(255,255,255,0.4);">Análise Profunda</a>
+</div>
+
+<div class="container">
+
+<!-- KPIs -->
+<div id="resumo" class="kpi-grid">
+    <div class="kpi">
+        <div class="number">507</div>
+        <div class="label">Discursos Analisados</div>
+    </div>
+    <div class="kpi">
+        <div class="number">1,174,810</div>
+        <div class="label">Palavras Totais</div>
+    </div>
+    <div class="kpi">
+        <div class="number">2,317</div>
+        <div class="label">Média Palavras/Discurso</div>
+    </div>
+    <div class="kpi">
+        <div class="number">99%</div>
+        <div class="label">Tom Propositivo</div>
+    </div>
+    <div class="kpi">
+        <div class="number">Trabalho</div>
+        <div class="label">Tema #1</div>
+    </div>
+    <div class="kpi">
+        <div class="number" style="font-size:20px">Pé de Meia</div>
+        <div class="label">Programa #1</div>
+    </div>
+</div>
+
+<!-- VOLUME MENSAL -->
+<div id="volume" class="section">
+    <h2>Volume de Comunicação Mensal</h2>
+    <div class="chart"><div>                            <div id="05443e08-a250-4a61-b050-bc853e1a0f22" class="plotly-graph-div" style="height:420px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("05443e08-a250-4a61-b050-bc853e1a0f22")) {                    Plotly.newPlot(                        "05443e08-a250-4a61-b050-bc853e1a0f22",                        [{"hovertemplate":"\u003cb\u003e%{x}\u003c\u002fb\u003e\u003cbr\u003eDiscursos: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24"},"name":"Discursos","x":["2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02"],"y":{"dtype":"i1","bdata":"ChASGA8WFh0bDRIIBgsVDQ4TGRoXFRkUBgE="},"type":"bar"},{"hovertemplate":"\u003cb\u003e%{x}\u003c\u002fb\u003e\u003cbr\u003ePalavras: %{y:.0f} mil\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#2E7D32","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Palavras (mil)","x":["2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02"],"y":{"dtype":"f8","bdata":"TmIQWDk0MUAzMzMzMzM\u002fQOXQItv5rkRALbKd76dWT0BkO99PjXc8QOF6FK5H0UxAcT0K16MAT0CHFtnO9xtVQLbz\u002fdR46UtAJzEIrBxaOEB1kxgEVm47QHWTGARWziNAjZduEoOAKUCJQWDl0MJDQHWTGARWXkpAsp3vp8brO0BeukkMAttBQKJFtvP91ENAH4XrUbheS0BzaJHtfH9TQLbz\u002fdR4CUVAfT81XropSUAzMzMzMyNCQIPAyqFFFk5AMzMzMzPzMECkcD0K1yMVQA=="},"yaxis":"y2","type":"scatter"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"yaxis":{"title":{"text":"Discursos"},"showgrid":true,"gridcolor":"#f0f0f0"},"yaxis2":{"title":{"text":"Palavras (mil)"},"overlaying":"y","side":"right"},"xaxis":{"tickangle":-45},"legend":{"x":0.01,"y":0.99},"margin":{"t":50,"b":80},"title":{"text":"Volume de Comunicação Presidencial por Mês"},"height":420},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> O presidente manteve média de ~20 discursos/mês.
+        Picos de comunicação coincidem com eventos internacionais (G20, BRICS, COP) e
+        lançamentos de programas. Meses com volume menor podem indicar oportunidades de reforço.
+    </div>
+</div>
+
+<!-- TEMAS -->
+<div id="temas" class="section">
+    <h2>Mapa Temático</h2>
+    <div class="chart"><div>                            <div id="4117843b-00c0-46b8-a4a5-89e80140932c" class="plotly-graph-div" style="height:520px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("4117843b-00c0-46b8-a4a5-89e80140932c")) {                    Plotly.newPlot(                        "4117843b-00c0-46b8-a4a5-89e80140932c",                        [{"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"hovertemplate":"\u003cb\u003e%{label}\u003c\u002fb\u003e\u003cbr\u003eDiscursos: %{value}\u003cbr\u003e%{percentRoot:.1%} do total\u003cextra\u003e\u003c\u002fextra\u003e","labels":["Trabalho","Economia","Infraestrutura","Direitos e Igualdade","Educação","Democracia","Saúde","Social","Agricultura","Segurança","Cultura e Esporte","Política Externa","Meio Ambiente","Habitação"],"marker":{"coloraxis":"coloraxis","colors":{"dtype":"i2","bdata":"5gHkAdcBsAGVAZIBkAGLAWgBQAE2AScBDQHXAA=="}},"name":"","parents":["","","","","","","","","","","","","",""],"values":{"dtype":"i2","bdata":"5gHkAdcBsAGVAZIBkAGLAWgBQAE2AScBDQHXAA=="},"type":"treemap","textfont":{"size":16},"textinfo":"label+value+percent root"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"coloraxis":{"colorbar":{"title":{"text":"color"}},"colorscale":[[0,"#FFCDD2"],[0.5,"#ED1C24"],[1,"#B71C1C"]],"showscale":false},"legend":{"tracegroupgap":0},"title":{"text":"Mapa Temático — Proporção dos Temas nos Discursos"},"margin":{"t":50,"b":20},"height":520},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="chart" style="margin-top:20px"><div>                            <div id="e323d078-6a4c-4383-b18f-088c37929178" class="plotly-graph-div" style="height:450px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("e323d078-6a4c-4383-b18f-088c37929178")) {                    Plotly.newPlot(                        "e323d078-6a4c-4383-b18f-088c37929178",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eDiscursos: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24"},"orientation":"h","text":{"dtype":"f8","bdata":"AAAAAADgakAAAAAAANBwQAAAAAAAcHJAAAAAAABgc0AAAAAAAAB0QAAAAAAAgHZAAAAAAACweEAAAAAAAAB5QAAAAAAAIHlAAAAAAABQeUAAAAAAAAB7QAAAAAAAcH1AAAAAAABAfkAAAAAAAGB+QA=="},"textposition":"outside","x":{"dtype":"i2","bdata":"1wANAScBNgFAAWgBiwGQAZIBlQGwAdcB5AHmAQ=="},"y":["Habitação","Meio Ambiente","Política Externa","Cultura e Esporte","Segurança","Agricultura","Social","Saúde","Democracia","Educação","Direitos e Igualdade","Infraestrutura","Economia","Trabalho"],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":160,"t":50},"title":{"text":"Ranking de Temas por Número de Discursos"},"xaxis":{"title":{"text":"Discursos"}},"height":450},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Os temas mais abordados revelam os pilares discursivos do governo.
+        Temas com menor presença (ex: Segurança) podem representar vulnerabilidades na narrativa
+        que a oposição pode explorar — considere reforçar esses pontos.
+    </div>
+</div>
+
+<!-- EVOLUÇÃO TEMAS -->
+<div id="evolucao" class="section">
+    <h2>Evolução Trimestral dos Principais Temas</h2>
+    <div class="chart"><div>                            <div id="8cee568f-0ac0-44d0-ab86-5c2428dbcdb2" class="plotly-graph-div" style="height:420px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("8cee568f-0ac0-44d0-ab86-5c2428dbcdb2")) {                    Plotly.newPlot(                        "8cee568f-0ac0-44d0-ab86-5c2428dbcdb2",                        [{"hovertemplate":"\u003cb\u003eTrabalho\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eDiscursos: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2.5},"marker":{"size":6},"mode":"lines+markers","name":"Trabalho","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"KSUHOy1NRSJC"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eEconomia\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eDiscursos: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2.5},"marker":{"size":6},"mode":"lines+markers","name":"Economia","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"KSQHOixOSCM\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eInfraestrutura\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eDiscursos: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2.5},"marker":{"size":6},"mode":"lines+markers","name":"Infraestrutura","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"KiQHNytLSB88"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eDireitos e Igualdade\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eDiscursos: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2.5},"marker":{"size":6},"mode":"lines+markers","name":"Direitos e Igualdade","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"JSAGMCpHQx03"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eEducação\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eDiscursos: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2.5},"marker":{"size":6},"mode":"lines+markers","name":"Educação","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"Ix8FMyNDNh04"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eDemocracia\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eDiscursos: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2.5},"marker":{"size":6},"mode":"lines+markers","name":"Democracia","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"IyEGMSpBOxgx"},"type":"scatter"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"yaxis":{"title":{"text":"Discursos"},"showgrid":true,"gridcolor":"#f0f0f0"},"xaxis":{"tickangle":-45},"margin":{"t":50,"b":80},"legend":{"x":0.01,"y":0.99},"title":{"text":"Evolução Trimestral dos 6 Principais Temas"},"height":420},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Acompanhe quais temas ganham ou perdem força ao longo do tempo.
+        Quedas podem indicar áreas que precisam ser retomadas. Picos estão associados a eventos
+        específicos (COP30, G20, enchentes no RS, eleições municipais).
+    </div>
+</div>
+
+<!-- PROGRAMAS -->
+<div id="programas" class="section">
+    <h2>Programas de Governo nos Discursos</h2>
+    <div class="chart"><div>                            <div id="168c632f-28fe-4c22-805c-93e3fe18272e" class="plotly-graph-div" style="height:480px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("168c632f-28fe-4c22-805c-93e3fe18272e")) {                    Plotly.newPlot(                        "168c632f-28fe-4c22-805c-93e3fe18272e",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eMenções em discursos: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2E7D32"},"orientation":"h","text":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAhAAAAAAAAAGEAAAAAAAAAiQAAAAAAAACxAAAAAAAAAM0AAAAAAAAA8QAAAAAAAgElAAAAAAACAUEAAAAAAAIBQQAAAAAAAgFZA"},"textposition":"outside","x":{"dtype":"i1","bdata":"AAAAAAIDBgkOExwzQkJa"},"y":["Pra Valer","Ruas Visíveis","Novo Ensino Médio","Reforma Casa Brasil","Brasil Sem Fome","Novo Viver Sem Limite","Minha Casa Minha Vida","Desenrola","Plano Safra","Mais Médicos","Farmácia Popular","ProUni\u002fFIES","Bolsa Família","PAC","Pé de Meia"],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":200,"t":50},"title":{"text":"Programas de Governo — Frequência nos Discursos"},"xaxis":{"title":{"text":"Discursos com Menção"}},"height":480},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="chart" style="margin-top:20px"><div>                            <div id="ee284878-5ad3-4142-ae9f-cd37f2cf65a7" class="plotly-graph-div" style="height:420px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("ee284878-5ad3-4142-ae9f-cd37f2cf65a7")) {                    Plotly.newPlot(                        "ee284878-5ad3-4142-ae9f-cd37f2cf65a7",                        [{"hovertemplate":"\u003cb\u003ePé de Meia\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eMenções: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2},"marker":{"size":5},"mode":"lines+markers","name":"Pé de Meia","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"CAwBDwURDAYO"},"type":"scatter"},{"hovertemplate":"\u003cb\u003ePAC\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eMenções: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2},"marker":{"size":5},"mode":"lines+markers","name":"PAC","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"BgQCCQYPBQQF"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eBolsa Família\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eMenções: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2},"marker":{"size":5},"mode":"lines+markers","name":"Bolsa Família","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"CQQBCQULDAQG"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eProUni\u002fFIES\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eMenções: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2},"marker":{"size":5},"mode":"lines+markers","name":"ProUni\u002fFIES","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"AAcCBgcKCwAC"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eFarmácia Popular\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eMenções: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2},"marker":{"size":5},"mode":"lines+markers","name":"Farmácia Popular","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"AQIBAAQFBwAF"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eMais Médicos\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eMenções: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2},"marker":{"size":5},"mode":"lines+markers","name":"Mais Médicos","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"AQEBAgIEBAAD"},"type":"scatter"},{"hovertemplate":"\u003cb\u003ePlano Safra\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eMenções: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2},"marker":{"size":5},"mode":"lines+markers","name":"Plano Safra","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"AAAAAAAIBAAB"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eDesenrola\u003c\u002fb\u003e\u003cbr\u003e%{x}\u003cbr\u003eMenções: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"width":2},"marker":{"size":5},"mode":"lines+markers","name":"Desenrola","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"i1","bdata":"AAAAAwABAQAC"},"type":"scatter"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"yaxis":{"title":{"text":"Discursos"},"showgrid":true,"gridcolor":"#f0f0f0"},"xaxis":{"tickangle":-45},"margin":{"t":50,"b":80},"legend":{"font":{"size":10}},"title":{"text":"Evolução Trimestral — Top 8 Programas de Governo"},"height":420},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Minha Casa Minha Vida e PAC dominam a comunicação —
+        são as "marcas" do governo. Programas com menos menções mas alto impacto (Pé de Meia,
+        Farmácia Popular) merecem mais espaço na narrativa de campanha.
+    </div>
+</div>
+
+<!-- SEGMENTOS -->
+<div id="segmentos" class="section">
+    <h2>Segmentos Eleitorais Alcançados</h2>
+    <div class="chart"><div>                            <div id="7aed5d6a-cc34-4f52-aa41-1202b05ff2b5" class="plotly-graph-div" style="height:420px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("7aed5d6a-cc34-4f52-aa41-1202b05ff2b5")) {                    Plotly.newPlot(                        "7aed5d6a-cc34-4f52-aa41-1202b05ff2b5",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eDiscursos direcionados: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#D32F2F"},"orientation":"h","text":{"dtype":"f8","bdata":"AAAAAAAAQkAAAAAAAKBhQAAAAAAAQGJAAAAAAAAgZkAAAAAAACBoQAAAAAAAAG9AAAAAAADgb0AAAAAAAGB2QAAAAAAAcHZAAAAAAACwdkA="},"textposition":"outside","x":{"dtype":"i2","bdata":"JACNAJIAsQDBAPgA\u002fwBmAWcBawE="},"y":["Idosos","Nordeste","Indígenas","Negros","Periferia","Agricultores","Jovens","Trabalhadores","Empresários","Mulheres"],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":140,"t":50},"title":{"text":"Segmentos Eleitorais — Presença nos Discursos"},"xaxis":{"title":{"text":"Discursos"}},"height":420},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> O discurso atinge fortemente trabalhadores e mulheres.
+        Segmentos como jovens e idosos podem precisar de comunicação mais direcionada.
+        A presença do Nordeste confirma a base eleitoral, mas outros estados precisam de atenção.
+    </div>
+</div>
+
+<!-- SENTIMENTO -->
+<div id="sentimento" class="section">
+    <h2>Análise de Sentimento e Postura</h2>
+    <div class="chart"><div>                            <div id="eec7f702-4dcf-4924-8061-71eae33a47d3" class="plotly-graph-div" style="height:400px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("eec7f702-4dcf-4924-8061-71eae33a47d3")) {                    Plotly.newPlot(                        "eec7f702-4dcf-4924-8061-71eae33a47d3",                        [{"fill":"tozeroy","fillcolor":"rgba(237,28,36,0.1)","hovertemplate":"\u003cb\u003e%{x}\u003c\u002fb\u003e\u003cbr\u003eSentimento: %{y:.1%}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#ED1C24","width":3},"marker":{"color":"#ED1C24","size":8},"mode":"lines+markers+text","text":["80%","81%","81%","80%","81%","81%","80%","81%","81%"],"textfont":{"size":10},"textposition":"top center","x":["1ºTri\u002f2024","1ºTri\u002f2025","1ºTri\u002f2026","2ºTri\u002f2024","2ºTri\u002f2025","3ºTri\u002f2024","3ºTri\u002f2025","4ºTri\u002f2024","4ºTri\u002f2025"],"y":{"dtype":"f8","bdata":"dNFFF1106T+q33NLnPrpP0Id1EEd1Ok\u002fLuo5q3SF6T9dUvkw7tfpP+IczuEczuk\u002f6RhenIeO6T\u002fiHM7hHM7pP9iReh2p1+k\u002f"},"type":"scatter"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"shapes":[{"line":{"color":"gray","dash":"dot"},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0.5,"y1":0.5,"yref":"y"}],"annotations":[{"showarrow":false,"text":"Neutro","x":1,"xanchor":"right","xref":"x domain","y":0.5,"yanchor":"bottom","yref":"y"}],"yaxis":{"title":{"text":"Score (0=Negativo, 1=Positivo)"},"range":[0.3,0.9]},"margin":{"t":50,"b":80},"title":{"text":"Índice de Sentimento Positivo por Trimestre"},"height":400},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="chart" style="margin-top:20px"><div>                            <div id="28c2f663-d219-4e72-ac93-2363e6d8c90c" class="plotly-graph-div" style="height:420px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("28c2f663-d219-4e72-ac93-2363e6d8c90c")) {                    Plotly.newPlot(                        "28c2f663-d219-4e72-ac93-2363e6d8c90c",                        [{"hole":0.5,"hovertemplate":"\u003cb\u003e%{label}\u003c\u002fb\u003e\u003cbr\u003eDiscursos: %{value}\u003cbr\u003e%{percent}\u003cextra\u003e\u003c\u002fextra\u003e","labels":["Propositivo","Equilibrado","Defensivo"],"marker":{"colors":["#2E7D32","#FFD600","#ED1C24"]},"outsidetextfont":{"size":12},"pull":[0,0.05,0.05],"textfont":{"size":13},"textinfo":"label+percent","textposition":"outside","values":{"dtype":"i2","bdata":"9wEDAAEA"},"type":"pie"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"t":50,"b":30,"l":80,"r":80},"title":{"text":"Postura Discursiva Predominante"},"height":420,"showlegend":false,"annotations":[{"showarrow":false,"text":"507\u003cbr\u003ediscursos","x":0.5,"y":0.5,"font":{"size":16}}]},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> O tom predominantemente propositivo e positivo
+        é um ativo — manter essa postura na campanha reforça a imagem de realização.
+        Trimestres com queda de sentimento merecem análise: que eventos motivaram tom mais defensivo?
+    </div>
+</div>
+
+<!-- PALAVRAS -->
+<div id="palavras" class="section">
+    <h2>Vocabulário Mais Frequente</h2>
+    <div class="chart"><div>                            <div id="0133ed20-ba18-4ecf-9e34-d9f3a149f30b" class="plotly-graph-div" style="height:650px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("0133ed20-ba18-4ecf-9e34-d9f3a149f30b")) {                    Plotly.newPlot(                        "0133ed20-ba18-4ecf-9e34-d9f3a149f30b",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eFrequência: %{x:,}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#C62828"},"orientation":"h","x":{"dtype":"i2","bdata":"wALOAtcC2gLuAvIC8wL9AgsDEAMQAxYDIQMhAyIDIwM7Az4DXQNiA2wDgQOIA\u002f4DXwRgBI8ElAQaBmMJ"},"y":["poder","teve","possivel","universidade","verdade","mulheres","contra","deus","seguinte","escola","filho","cidade","fazendo","cuidar","queremos","governador","desenvolvimento","direito","fome","pobre","federal","brasileira","historia","brasileiro","politica","paises","mulher","educacao","dinheiro","povo"],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":140,"t":50},"title":{"text":"Top 30 Palavras Mais Frequentes nos Discursos"},"xaxis":{"title":{"text":"Frequência"}},"height":650},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> As palavras mais usadas formam o "DNA linguístico" do presidente.
+        Termos como "povo", "dinheiro", "educação", "saúde" definem o campo semântico.
+        Use essas palavras na comunicação de campanha para manter coerência discursiva.
+    </div>
+</div>
+
+<!-- DISCURSOS LONGOS -->
+<div id="longos" class="section">
+    <h2>Discursos Mais Extensos</h2>
+    <div class="chart"><div>                            <div id="8cf86b12-8e16-4a57-8f2a-733186337916" class="plotly-graph-div" style="height:600px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("8cf86b12-8e16-4a57-8f2a-733186337916")) {                    Plotly.newPlot(                        "8cf86b12-8e16-4a57-8f2a-733186337916",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003ePalavras: %{x:,}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#5D4037"},"orientation":"h","text":["5,285","5,302","5,421","5,439","5,484","5,708","5,992","6,126","6,930","7,201","7,364","8,689","8,929","9,176","17,695"],"textposition":"outside","x":{"dtype":"i2","bdata":"pRS2FC0VPxVsFUwWaBfuFxIbIRzEHPEh4SLYIx9F"},"y":["Pronunciamento do presidente Lula na entrega de equipamentos do SUS em Salvador","Discurso do presidente Lula no encontro com a comunidade brasileira em Paris","Pronunciamento do presidente Lula durante inauguração de unidade da empresa AeC, em João Pessoa (PB)","Pronunciamento do presidente Lula durante anúncio de investimentos para o estado da Paraíba","Pronunciamento do presidente Lula durante cerimônia de anúncios do Governo Federal no Vale do Jequit...","Pronunciamento do presidente Lula durante anúncio de medidas de combate à seca na Amazônia","Pronunciamento do presidente Lula durante cerimônia de assinatura de contratos do Programa Mar Abert...","Pronunciamento do presidente Lula durante lançamento do programa Reforma Casa Brasil","Declaração do presidente Lula à imprensa e coletiva, em Nova Délhi, por ocasião da visita de Estado ...","Discurso do presidente Lula no encerramento do Fórum Empresarial Brasil-França","Discurso do Presidente Lula na 5ª Reunião do Conselhão","Pronunciamento do presidente Lula na reunião ministerial","Discurso do presidente Lula durante cerimônia de abertura do fórum Um Projeto de Brasil","Pronunciamento do presidente Lula sobre investimentos em Saúde e Educação em Mauá e região","Pronunciamento do presidente Lula durante conversa com jornalistas, em 30 de janeiro de 2025"],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":580,"t":50,"r":80},"yaxis":{"tickfont":{"size":11}},"title":{"text":"15 Discursos Mais Longos (por palavras)"},"xaxis":{"title":{"text":"Palavras"}},"height":600,"bargap":0.4},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Discursos mais longos indicam eventos de maior importância
+        ou momentos de comunicação direta (coletivas, reuniões ministeriais). Podem ser fonte
+        de citações e trechos para material de campanha.
+    </div>
+</div>
+
+
+<div style="margin-top:40px; margin-bottom:20px; padding:16px 20px; background:linear-gradient(90deg, #B71C1C, #ED1C24); border-radius:12px; color:white;">
+    <h2 style="color:white; border:none; margin:0; font-size:22px;">Análises do Sistema de Inteligência de Campanha</h2>
+    <p style="opacity:0.9; font-size:14px; margin-top:4px;">Os dados abaixo foram gerados pelo Sistema de Inteligência de Campanha analisando cada um dos 507 discursos individualmente.</p>
+</div>
+
+<div id="ia-tom" class="section">
+    <h2>Tom e Emoção Discursiva</h2>
+    <div class="chart"><div>                            <div id="d373f86b-f0fe-4174-b702-7b48bff483de" class="plotly-graph-div" style="height:420px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("d373f86b-f0fe-4174-b702-7b48bff483de")) {                    Plotly.newPlot(                        "d373f86b-f0fe-4174-b702-7b48bff483de",                        [{"hole":0.45,"hovertemplate":"\u003cb\u003e%{label}\u003c\u002fb\u003e\u003cbr\u003eDiscursos: %{value}\u003cbr\u003e%{percent}\u003cextra\u003e\u003c\u002fextra\u003e","labels":["Propositivo","Celebratório","Conciliador","Combativo","Defensivo"],"marker":{"colors":["#2E7D32","#ED1C24","#FFD600","#FF6F00","#455A64"]},"outsidetextfont":{"size":12},"pull":[0,0,0.06,0.06,0.06],"textfont":{"size":13},"textinfo":"label+percent","textposition":"outside","values":[273,213,11,8,2],"type":"pie"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"t":50,"b":30,"l":80,"r":80},"title":{"text":"Tom Discursivo"},"height":420,"showlegend":false},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="chart" style="margin-top:20px"><div>                            <div id="c244bb44-6138-4e03-88f7-4c2682137047" class="plotly-graph-div" style="height:350px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("c244bb44-6138-4e03-88f7-4c2682137047")) {                    Plotly.newPlot(                        "c244bb44-6138-4e03-88f7-4c2682137047",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eDiscursos: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#FF6F00"},"orientation":"h","text":["2","4","5","59","60","377"],"textposition":"outside","x":[2,4,5,59,60,377],"y":["Indignação","Empatia","Gratidão","Determinação","Orgulho","Esperança"],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":140,"t":50},"title":{"text":"Emoção Dominante nos Discursos "},"height":350},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> O tom predominante indica como o presidente é percebido.
+        A emoção dominante ajuda a definir o &ldquo;mood&rdquo; da comunicação
+        e se está alinhado com a estratégia desejada.
+    </div>
+</div>
+
+<div id="ia-publico" class="section">
+    <h2>Público-Alvo e Temas</h2>
+    <div class="chart"><div>                            <div id="bdcbcafd-95f4-4993-9a7a-185c2bf36d05" class="plotly-graph-div" style="height:480px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("bdcbcafd-95f4-4993-9a7a-185c2bf36d05")) {                    Plotly.newPlot(                        "bdcbcafd-95f4-4993-9a7a-185c2bf36d05",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eMenções: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#D32F2F"},"orientation":"h","text":{"dtype":"f8","bdata":"AAAAAAAAMEAAAAAAAAAwQAAAAAAAADFAAAAAAAAAMkAAAAAAAAA0QAAAAAAAADhAAAAAAAAAO0AAAAAAAAA8QAAAAAAAAD5AAAAAAAAAQUAAAAAAAIBCQAAAAAAAgENAAAAAAAAARUAAAAAAAIBIQAAAAAAAwFRA"},"textposition":"outside","x":{"dtype":"i1","bdata":"EBAREhQYGxweIiUnKjFT"},"y":["população em geral","empresários brasileiros","jovens e estudantes","povos indígenas","educadores","países em desenvolvimento","jovens","comunidade internacional","estudantes","mulheres","famílias de baixa renda","jovens estudantes","empresários","sociedade civil","trabalhadores"],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":200,"t":50},"title":{"text":"Público-Alvo Identificado nos Discursos"},"height":480},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="chart" style="margin-top:20px"><div>                            <div id="118490b2-ca56-4349-8c2f-2498c1b76fec" class="plotly-graph-div" style="height:550px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("118490b2-ca56-4349-8c2f-2498c1b76fec")) {                    Plotly.newPlot(                        "118490b2-ca56-4349-8c2f-2498c1b76fec",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eMenções: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#C62828"},"orientation":"h","text":{"dtype":"f8","bdata":"AAAAAAAAIkAAAAAAAAAkQAAAAAAAACRAAAAAAAAAJEAAAAAAAAAmQAAAAAAAACZAAAAAAAAAKEAAAAAAAAAoQAAAAAAAACxAAAAAAAAALkAAAAAAAAAwQAAAAAAAADJAAAAAAAAAM0AAAAAAAAAzQAAAAAAAADdAAAAAAAAAOEAAAAAAAAA5QAAAAAAAAD9AAAAAAACASEAAAAAAAABPQA=="},"textposition":"outside","x":{"dtype":"i1","bdata":"CQoKCgsLDAwODxASExMXGBkfMT4="},"y":["cooperação bilateral","igualdade de oportunidades","habitação","saúde pública","investimentos em infraestrutura","recuperação econômica","combate à fome","mudança climática","igualdade de gênero","defesa da democracia","multilateralismo","desenvolvimento econômico","importância da educação","crescimento econômico","sustentabilidade","justiça social","desenvolvimento sustentável","cooperação internacional","educação","inclusão social"],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":250,"t":50},"title":{"text":"Temas Identificados nos Discursos (classificação livre)"},"height":550},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> O público-alvo é identificado pelo contexto completo de cada discurso,
+        oferecendo uma visão precisa de quem o presidente está alcançando com sua comunicação.
+    </div>
+</div>
+
+<div id="ia-promessas" class="section">
+    <h2>Promessas e Compromissos Identificados</h2>
+    <div style="max-height:500px; overflow-y:auto; padding:8px;">
+        <table style="width:100%%; border-collapse:collapse; font-size:13px;">
+            <tr style="background:#B71C1C; color:white;">
+                <th style="padding:10px; text-align:left;">Promessa / Compromisso</th>
+                <th style="padding:10px; text-align:center; width:80px;">Menções</th>
+            </tr>
+            <tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Aumentar o salário mínimo</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">4</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Zerar o desmatamento na Amazônia até 2030</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">4</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Isenção de Imposto de Renda para quem ganha até R$ 5 mil</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">4</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Isentar do imposto de renda quem ganha até R$ 5 mil</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">4</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Aumento do salário mínimo acima da inflação</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">4</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Acabar com a fome no Brasil novamente</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">3</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Lançar o Fundo Florestas Tropicais para Sempre</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">3</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Garantir igualdade salarial entre homens e mulheres</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">3</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Isenção de Imposto de Renda para quem ganha até 5 mil reais</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">3</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Investir na educação como prioridade do governo</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">3</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Erradicar a fome no Brasil até 2026</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">3</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Lançar o Fundo Florestas Tropicais para Sempre em Belém</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Realizar o Ano Cultural Brasil-China em 2026</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Lançamento do Fundo Florestas Tropicais para Sempre na COP30</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Melhorar a vida do povo brasileiro</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Promover a inclusão social</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Zerar o desmatamento até 2030</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Triplicar o uso de energias renováveis</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Lançamento do Fundo Florestas Tropicais para Sempre</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Recuperar 40 milhões de hectares de terras degradadas</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Aumentar a circulação de dinheiro na economia</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Fortalecer a democracia e as instituições</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Fortalecer a Aliança Global contra a Fome e a Pobreza</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Ampliar a cobertura de áreas marinhas protegidas de 26% para 30%</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr><tr style="border-bottom:1px solid #eee;"><td style="padding:8px;">Criação do Ministério das Mulheres</td><td style="padding:8px; text-align:center; font-weight:bold; color:#ED1C24;">2</td></tr>
+        </table>
+    </div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Esta lista é um inventário das promessas identificadas nos discursos.
+        Use para (1) verificar quais compromissos estão sendo cumpridos, (2) identificar promessas
+        recorrentes que definem a marca do governo, e (3) antecipar cobranças da oposição.
+    </div>
+</div>
+
+<div id="ia-frases" class="section">
+    <h2>Frases de Impacto para Campanha</h2>
+    <div style="max-height:600px; overflow-y:auto;">
+        <div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;O BRICS é ator incontornável na luta por um mundo multipolar, menos assimétrico e mais pacífico.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; BRICS: discurso do presidente Lula na 2ª sessão: Fortalecimento do Multilaterali</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Através da ‘Visão sobre Reforma do FMI’ vamos engajar mais países na 17ª Revisão Geral de Quotas do Fundo.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; BRICS: discurso do presidente Lula na 2ª sessão: Fortalecimento do Multilaterali</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;As novas tecnologias devem atuar dentro de um modelo de governança justo, inclusivo e equitativo.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; BRICS: discurso do presidente Lula na 2ª sessão: Fortalecimento do Multilaterali</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Chegaremos a Belém unidos por uma transição justa e inclusiva.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após a Cúpula Brasil - Caribe</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;O Brasil pode ajudar os países caribenhos a descarbonizar sua matriz energética.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após a Cúpula Brasil - Caribe</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Brasil e Caribe abrem uma nova etapa de integração, desenvolvimento sustentável e prosperidade para nossos povos.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após a Cúpula Brasil - Caribe</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Hoje começa uma nova era entre Brasil e Bolívia.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após reunião bilateral com o presidente</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Não existe saída individual para nenhum país na América do Sul.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após reunião bilateral com o presidente</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;A integração é uma necessidade de sobrevivência dos países da América do Sul.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após reunião bilateral com o presidente</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;A guerra não traz benefício a ninguém. Traz morte, destruição e sofrimento.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após reunião bilateral com o presidente</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Não haverá paz sem um Estado palestino, convivendo lado a lado com Israel.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após reunião bilateral com o presidente</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Estamos inaugurando um novo e importante capítulo de nossas relações bilaterais.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após reunião bilateral com o presidente</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;A relação Brasil-Japão ganha uma nova dimensão.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após reunião bilateral com o primeiro-m</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;O Brasil será quase que o carro-chefe da transição energética nesse século XXI.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após reunião bilateral com o primeiro-m</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Mais liberdade, mais desenvolvimento, mais investimento e mais crescimento.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após reunião bilateral com o primeiro-m</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;É possível fazer com que a floresta valha mais a pena em pé do que derrubada.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após reunião de Cúpula da OTCA em Bogot</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Sabemos da enorme responsabilidade que temos como países amazônicos.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após reunião de Cúpula da OTCA em Bogot</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Chegaremos juntos à COP30, trazendo soluções amazônicas para a mudança do clima.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula após reunião de Cúpula da OTCA em Bogot</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Brasil e Índia podem ser os motores de um novo modelo de desenvolvimento baseado em energias limpas.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula durante a visita do primeiro-ministro d</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;É inaceitável que países do porte da Índia e do Brasil não ocupem assentos permanentes no Conselho de Segurança da ONU.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula durante a visita do primeiro-ministro d</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Que o simbolismo dessa festividade nos inspire a aprofundar os laços que juntos construímos hoje.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula durante a visita do primeiro-ministro d</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;A minha visita a Moçambique é o recomeço de uma história que nunca deveria ter parado de acontecer.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula durante visita a Moçambique</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Enquanto sonharmos juntos, nossa estrada comum permanecerá viva.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula durante visita a Moçambique</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;O Brasil está de volta e quer colaborar com Moçambique em todas as áreas.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula durante visita a Moçambique</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;É chegada a hora de cumprir as promessas que fizemos para o planeta e as futuras gerações.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula durante visita de Estado à França</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;A melhor maneira de honrá-los é garantir que suas lutas não foram em vão e assegurar que permaneceremos firmes na defesa da democracia, da paz e do desenvolvimento sustentável.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula durante visita de Estado à França</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Defender o regime multilateral do clima é outra prioridade compartilhada.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula durante visita de Estado à França</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Brasil e Indonésia serão do tamanho que nós quisermos que eles sejam.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula durante visita de Estado à Indonésia</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Nós queremos multilateralismo e não unilateralismo.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula durante visita de Estado à Indonésia</div></div><div style="padding:16px; margin:8px 0; background:#FFF5F5; border-left:4px solid #ED1C24; border-radius:0 8px 8px 0;"><div style="font-size:16px; font-style:italic; color:#333;">&ldquo;Uma relação comercial justa é aquela em que os dois países ganham.&rdquo;</div><div style="font-size:12px; color:#888; margin-top:6px;">&mdash; Declaração à imprensa do presidente Lula durante visita de Estado à Indonésia</div></div>
+    </div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Estas são as frases mais marcantes extraídas dos discursos.
+        Podem ser usadas diretamente em peças de campanha, cards para redes sociais e material de comunicação.
+    </div>
+</div>
+
+
+
+<div id="redes-sociais" style="margin-top:40px; margin-bottom:20px; padding:16px 20px; background:linear-gradient(90deg, #1877F2, #E1306C); border-radius:12px; color:white;">
+    <h2 style="color:white; border:none; margin:0; font-size:22px;">Análise de Redes Sociais</h2>
+    <p style="opacity:0.9; font-size:14px; margin-top:4px;">Facebook (500 posts) e Instagram (500 posts) do perfil oficial @lulaoficial</p>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi" style="border-top-color:#1877F2;">
+        <div class="number" style="color:#1877F2;">9.4M</div>
+        <div class="label">Likes Facebook</div>
+    </div>
+    <div class="kpi" style="border-top-color:#E1306C;">
+        <div class="number" style="color:#E1306C;">53.2M</div>
+        <div class="label">Likes Instagram</div>
+    </div>
+    <div class="kpi" style="border-top-color:#1877F2;">
+        <div class="number" style="color:#1877F2;">1.24M</div>
+        <div class="label">Compartilhamentos FB</div>
+    </div>
+    <div class="kpi" style="border-top-color:#833AB4;">
+        <div class="number" style="color:#833AB4;">4.7M</div>
+        <div class="label">Comentários Total</div>
+    </div>
+    <div class="kpi" style="border-top-color:#E1306C;">
+        <div class="number" style="color:#E1306C;">113,380</div>
+        <div class="label">Engajamento Médio/Post IG</div>
+    </div>
+    <div class="kpi" style="border-top-color:#833AB4;">
+        <div class="number" style="color:#833AB4; font-size:22px;">Imagem</div>
+        <div class="label">Formato #1 Instagram</div>
+    </div>
+    <div class="kpi" style="border-top-color:#E1306C;"><div class="number" style="color:#E1306C;">14.5M</div><div class="label">Seguidores Instagram</div></div>
+</div>
+
+<div class="section">
+    <h2>Comparativo de Plataformas</h2>
+    <div class="chart"><div>                            <div id="e41d20ba-49bd-4fd0-9867-88a2cf40dedd" class="plotly-graph-div" style="height:400px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("e41d20ba-49bd-4fd0-9867-88a2cf40dedd")) {                    Plotly.newPlot(                        "e41d20ba-49bd-4fd0-9867-88a2cf40dedd",                        [{"hovertemplate":"\u003cb\u003eFacebook\u003c\u002fb\u003e\u003cbr\u003e%{x}: %{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#1877F2"},"name":"Facebook","text":["9.4M","1.17M","1.24M"],"textposition":"outside","x":["Likes","Comentários","Compartilhamentos"],"y":[9425309,1174352,1238838],"type":"bar"},{"hovertemplate":"\u003cb\u003eInstagram\u003c\u002fb\u003e\u003cbr\u003e%{x}: %{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#E1306C"},"name":"Instagram","text":["53.2M","3.49M","N\u002fD"],"textposition":"outside","x":["Likes","Comentários","Compartilhamentos"],"y":[53202386,3487748,0],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"t":50,"b":40},"title":{"text":"Comparativo de Engajamento: Facebook vs Instagram"},"barmode":"group","height":400},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> O Instagram gera 6x mais likes que o Facebook.
+        A audiência do Instagram é significativamente mais engajada. Priorize conteúdo original para Instagram
+        e use o Facebook para amplificação e alcance de público mais velho.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Posts com Maior Engajamento — Facebook</h2>
+    <div class="chart"><div>                            <div id="7ec17253-7617-4163-8096-3965380a0376" class="plotly-graph-div" style="height:520px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("7ec17253-7617-4163-8096-3965380a0376")) {                    Plotly.newPlot(                        "7ec17253-7617-4163-8096-3965380a0376",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eLikes: %{x:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#1877F2"},"orientation":"h","text":["106,090","115,702","116,162","117,262","117,707","125,888","126,633","127,772","131,214","135,361","143,708","155,056","155,930","160,320","191,703"],"textposition":"outside","x":{"dtype":"i4","bdata":"ap4BAPbDAQDCxQEADsoBAMvLAQDA6wEAqe4BABzzAQCOAAIAwRACAFwxAgCwXQIAGmECAEByAgDX7AIA"},"y":["Atrasei pra reunião do Conselho de Ciência e Tecnologia, mas, pra comp...","Estive em Ubá, cidade mineira duramente atingida pelas fortes chuvas, ...","Hoje eu conheci um jovem catador, de apenas 18 anos, pai de duas filha...","Bom dia! Você está feliz? 😀\n\nOntem, em visita ao Estaleiro Ecovix, em ...","Mantive reunião de trabalho com o presidente dos Emirados Árabes Unido...","💜🫰🏼\n\n🎥 @ricardostuckert","Finalizo o dia de hoje na Indonésia com uma homenagem pelos meus 80 an...","Vai uma farofinha aí? Bom dia ☀️ \n\n🎥 @ricardostuckert","Hoje, fui profundamente tocado pela declaração da jovem Laura Cruz, de...","Na chegada à cúpula do Leste Asiático, ganhei um parabéns inesperado d...","Ainda carrego no peito as palavras de Laura Cruz, que declamou um poem...","O SUS é essencial para o povo brasileiro. Criado para atender toda a p...","Existem reconhecimentos que falam direto ao coração. E hoje, na Univer...","Hoje é um dia que vai para a história de Ribeirão Preto. Anunciamos ma...","Eu tenho uma missão de vida: garantir educação para os brasileiros e p..."],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":420,"t":50,"r":80},"yaxis":{"tickfont":{"size":10}},"title":{"text":"Top 15 Posts Facebook (por likes)"},"height":520,"bargap":0.35},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Identifique os temas e formatos dos posts que mais viralizam no Facebook.
+        Esses são os assuntos que ressoam com a base. Replique o estilo e tom desses posts na campanha.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Posts com Maior Engajamento — Instagram</h2>
+    <div class="chart"><div>                            <div id="6f868711-38ed-4a4a-8631-615eea07f986" class="plotly-graph-div" style="height:520px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("6f868711-38ed-4a4a-8631-615eea07f986")) {                    Plotly.newPlot(                        "6f868711-38ed-4a4a-8631-615eea07f986",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eLikes: %{x:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#E1306C"},"orientation":"h","text":["530,154","541,329","603,358","632,756","659,089","661,585","666,030","671,224","675,677","681,951","765,680","834,845","1,078,084","1,207,344","1,236,285"],"textposition":"outside","x":{"dtype":"i4","bdata":"6hYIAJFCCADeNAkAtKcJAJEOCgBRGAoArikKAPg9CgBdTwoA32cKAPCuCwAdvQwARHMQADBsEgA93RIA"},"y":["Hoje, às 20h30, farei um pronunciamento à nação. Na noite de Natal, qu...","Almoço de sábado entre amigos \n\n📸 @ricardostuckert","Uma noite inesquecível na Sapucaí. Niterói, Imperatriz, Portela e Mang...","✨🇧🇷\n\n📸 @ricardostuckert","Quando eu falo que o SUS é soberania, é disso que estou falando. Um re...","4 corinthianos se olhando (e pensando no jogão de domingo) 👋🏽\n\n📸 @rica...","Finalizo o dia de hoje na Indonésia com uma homenagem pelos meus 80 an...","Recebi hoje o título de Doutor Honoris Causa em Ciência Política, Dese...","A partir de janeiro, aquilo que era desconto vira vida real. Viagem em...","Voltando para o Brasil com o sentimento de dever cumprido. Nosso país ...","Atrasei pra reunião do Conselho de Ciência e Tecnologia, mas, pra comp...","Os bombardeios em território venezuelano e a captura do seu presidente...","Tive uma ótima reunião com o presidente Trump na tarde deste domingo, ...","Hoje eu conheci um jovem catador, de apenas 18 anos, pai de duas filha...","O cinema brasileiro mais uma vez no topo do mundo! Sensacional a vitór..."],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":420,"t":50,"r":80},"yaxis":{"tickfont":{"size":10}},"title":{"text":"Top 15 Posts Instagram (por likes)"},"height":520,"bargap":0.35},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Os posts mais curtidos no Instagram revelam o que a audiência quer ver.
+        Use esses dados para orientar a produção de conteúdo da campanha nas redes.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Performance por Tipo de Conteúdo (Instagram)</h2>
+    <div class="chart"><div>                            <div id="2759b6b0-4a31-4043-bbf2-a7673da05423" class="plotly-graph-div" style="height:400px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("2759b6b0-4a31-4043-bbf2-a7673da05423")) {                    Plotly.newPlot(                        "2759b6b0-4a31-4043-bbf2-a7673da05423",                        [{"hovertemplate":"\u003cb\u003e%{x}\u003c\u002fb\u003e\u003cbr\u003eMédia Likes: %{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#E1306C"},"name":"Média Likes","text":["180,920","113,037","70,805"],"textposition":"outside","x":["Imagem","Vídeo","Carrossel"],"y":{"dtype":"f8","bdata":"4Ad+4L8VBkGjKIqiyJj7QJQae5hVSfFA"},"type":"bar"},{"hovertemplate":"\u003cb\u003e%{x}\u003c\u002fb\u003e\u003cbr\u003eMédia Comentários: %{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#833AB4"},"name":"Média Comentários","text":["8,162","8,151","4,936"],"textposition":"outside","x":["Imagem","Vídeo","Carrossel"],"y":{"dtype":"f8","bdata":"DL3QC73hv0AYhmEYhta\u002fQKyjzfsUSLNA"},"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"t":50},"title":{"text":"Performance por Tipo de Conteúdo (Instagram)"},"barmode":"group","height":400,"annotations":[{"font":{"color":"#666","size":11},"showarrow":false,"text":"Posts: Vídeo=252, Carrossel=183, Imagem=65","x":0.5,"xref":"paper","y":-0.15,"yref":"paper"}]},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Compare a performance média de vídeos, carrosséis e imagens.
+        O formato que gera mais engajamento deve ser priorizado na produção de conteúdo.
+        Vídeos representam 50% dos posts.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Evolução Semanal do Engajamento (Instagram)</h2>
+    <div class="chart"><div>                            <div id="88d7d1f2-a4d4-4c2d-8e09-e839c0d2acb8" class="plotly-graph-div" style="height:400px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("88d7d1f2-a4d4-4c2d-8e09-e839c0d2acb8")) {                    Plotly.newPlot(                        "88d7d1f2-a4d4-4c2d-8e09-e839c0d2acb8",                        [{"hovertemplate":"\u003cb\u003eSemana %{x}\u003c\u002fb\u003e\u003cbr\u003eLikes: %{y:.0f} mil\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#E1306C"},"name":"Likes (mil)","opacity":0.7,"x":["12\u002f10","19\u002f10","26\u002f10","02\u002f11","09\u002f11","16\u002f11","23\u002f11","30\u002f11","07\u002f12","14\u002f12","21\u002f12","28\u002f12","04\u002f01","11\u002f01","18\u002f01","25\u002f01","01\u002f02","08\u002f02","15\u002f02","22\u002f02","01\u002f03","08\u002f03","15\u002f03","22\u002f03"],"y":{"dtype":"f8","bdata":"30+Nl24lnkAX2c730w2gQOf7qfFSPKZAFK5H4foiokAzMzMzc+GkQKwcWmQ7xoVAsHJoke23lUDy0k1i0MmhQPT91HiJnrJAH4XrUfh0pkCBlUOLLJ6rQKabxCCwwZpA7nw\u002fNd7WlUCWQ4tsZ3aUQC\u002fdJAaBpaxAiUFg5VC5oUAGgZVDi\u002fKVQL6fGi9d1J1ApHA9Chfeo0AX2c73U3qaQGQ7309Nrq5AkxgEVo5ioUCJQWDl0EaVQLpJDAIrFXpA"},"type":"bar"},{"hovertemplate":"\u003cb\u003eSemana %{x}\u003c\u002fb\u003e\u003cbr\u003eComentários: %{y:.0f} mil\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#833AB4","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Comentários (mil)","x":["12\u002f10","19\u002f10","26\u002f10","02\u002f11","09\u002f11","16\u002f11","23\u002f11","30\u002f11","07\u002f12","14\u002f12","21\u002f12","28\u002f12","04\u002f01","11\u002f01","18\u002f01","25\u002f01","01\u002f02","08\u002f02","15\u002f02","22\u002f02","01\u002f03","08\u002f03","15\u002f03","22\u002f03"],"y":{"dtype":"f8","bdata":"mpmZmZn5XEBaZDvfTz1cQNv5fmq8kGlA16NwPQp\u002faUBMN4lBYPlhQKRwPQrXM0pAexSuR+EyWEAEVg4tsqlhQPYoXI\u002fC5XBACtejcD3yX0BU46WbxIxnQLgehetRKF5Abef7qfFOcED2KFyPwjVaQDVeukkM5mRApHA9Ctc7YUB9PzVeulFfQPyp8dJNKl9Abef7qfEuYUCBlUOLbItgQIcW2c73A2xAwcqhRbb7ZEDP91PjpYNXQBSuR+F6JEBA"},"yaxis":"y2","type":"scatter"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"yaxis2":{"title":{"text":"Comentários (mil)"},"overlaying":"y","side":"right"},"margin":{"t":50,"b":60},"xaxis":{"tickangle":-45},"title":{"text":"Evolução Semanal do Engajamento (Instagram)"},"yaxis":{"title":{"text":"Likes (mil)"}},"height":400},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Acompanhe a tendência de engajamento ao longo das semanas.
+        Picos indicam conteúdos que ressoaram fortemente. Quedas podem indicar fadiga da audiência
+        ou necessidade de renovar a estratégia de conteúdo.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Temas que Mais Engajam nas Redes</h2>
+    <div class="chart"><div>                            <div id="a1263f98-6890-4df2-b0a5-2760c3515106" class="plotly-graph-div" style="height:450px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("a1263f98-6890-4df2-b0a5-2760c3515106")) {                    Plotly.newPlot(                        "a1263f98-6890-4df2-b0a5-2760c3515106",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eEngajamento médio: %{x:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24"},"orientation":"h","text":["25,111","38,135","46,492","47,306","49,467","49,811","50,899","53,496","56,833","58,842","59,865","60,441","68,705","86,878"],"textposition":"outside","x":{"dtype":"f8","bdata":"IQ3SIL2F2EBmn0Nq4p7iQKuqqqqKs+ZAAAAAAEAZ50A2e2izYyfoQIfyGspXUuhAzguJPWra6EBBVDqyCx\u002fqQB+OK4AuwOtAH3zwwTe77EDudubaEzvtQLhIehofg+1AnJubmxDG8EAPZ\u002f4q4jX1QA=="},"y":["Agricultura","Meio Ambiente","Habitação","Saúde","Social","Economia","Infraestrutura","Cultura e Esporte","Direitos e Igualdade","Segurança","Trabalho","Política Externa","Democracia","Educação"],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":180,"t":50},"title":{"text":"Temas que Mais Engajam nas Redes Sociais"},"xaxis":{"title":{"text":"Engajamento Médio por Post"}},"height":450},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Cruze esta análise com os temas dos discursos.
+        Temas que engajam nas redes mas têm pouca presença nos discursos são oportunidades.
+        Temas que estão nos discursos mas não engajam precisam de abordagem diferente.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Sentimento do Público nos Comentários</h2>
+    <div class="chart"><div>                            <div id="47e60e9a-26f9-4555-837b-7125e352fa30" class="plotly-graph-div" style="height:400px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("47e60e9a-26f9-4555-837b-7125e352fa30")) {                    Plotly.newPlot(                        "47e60e9a-26f9-4555-837b-7125e352fa30",                        [{"hole":0.5,"hovertemplate":"\u003cb\u003e%{label}\u003c\u002fb\u003e\u003cbr\u003eComentários: %{value:,}\u003cbr\u003e%{percent}\u003cextra\u003e\u003c\u002fextra\u003e","labels":["Positivo","Negativo","Neutro"],"marker":{"colors":["#2E7D32","#ED1C24","#999"]},"pull":[0,0.05,0],"textfont":{"size":13},"textinfo":"label+percent","textposition":"outside","values":[457,117,3158],"type":"pie"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"t":50,"l":80,"r":80},"title":{"text":"Sentimento dos Comentários do Público (Instagram)"},"height":400,"showlegend":false,"annotations":[{"showarrow":false,"text":"3,732\u003cbr\u003ecomentários","x":0.5,"y":0.5,"font":{"size":14}}]},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> O sentimento dos comentários reflete a percepção real do público.
+        Comentários negativos revelam os pontos de ataque da oposição e as insatisfações populares.
+        Use esses dados para antecipar crises e preparar respostas.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Perfis Mais Mencionados nos Posts</h2>
+    
+    <div class="chart" style="margin-top:20px"><div>                            <div id="7630aed6-c30a-40a7-93ba-5ffb1538e95b" class="plotly-graph-div" style="height:420px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("7630aed6-c30a-40a7-93ba-5ffb1538e95b")) {                    Plotly.newPlot(                        "7630aed6-c30a-40a7-93ba-5ffb1538e95b",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eMenções: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#833AB4"},"orientation":"h","text":{"dtype":"f8","bdata":"AAAAAAAAAEAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAEAAAAAAAAAIQAAAAAAAAAhAAAAAAAAAEEAAAAAAAAAQQAAAAAAAABBAAAAAAAAAFEAAAAAAAAAYQA=="},"textposition":"outside","x":{"dtype":"i1","bdata":"AgICAgICAgMDBAQEBQY="},"y":["@corinthiansfutebolfeminino","@lulaoficial","@narendramodi","@padilhando","@waldezgoesoficial","@esportegovbr","@rodrigopazpereira","@goldenglobes","@kleber_mendonca_filho","@camilosantanaoficial","@ursulavonderleyen","@govbr","@geraldoalckmin_","@janjalula"],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":200,"t":50},"title":{"text":"Perfis Mais Mencionados nos Posts (Instagram)"},"height":420},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> As menções revelam a rede de alianças e colaborações
+        do presidente nas redes sociais. Esses perfis são potenciais multiplicadores de campanha.
+    </div>
+</div>
+
+
+
+<div id="analise-profunda" style="margin-top:40px; margin-bottom:20px; padding:16px 20px; background:linear-gradient(135deg, #B71C1C 0%, #880E4F 100%); border-radius:12px; color:white;">
+    <h2 style="color:white; border:none; margin:0; font-size:22px;">Análise Profunda: Discursos vs Redes Sociais</h2>
+    <p style="opacity:0.9; font-size:14px; margin-top:4px;">Comparação entre o que o presidente fala nos 507 discursos oficiais e o que é publicado nos 1000 posts de redes sociais.</p>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi" style="border-top-color:#ED1C24;">
+        <div class="number" style="color:#ED1C24;">14</div>
+        <div class="label">Lacunas Críticas</div>
+    </div>
+    <div class="kpi" style="border-top-color:#FF6F00;">
+        <div class="number" style="color:#FF6F00;">0</div>
+        <div class="label">Temas Sub-representados</div>
+    </div>
+    <div class="kpi" style="border-top-color:#2E7D32;">
+        <div class="number" style="color:#2E7D32;">0</div>
+        <div class="label">Temas Alinhados</div>
+    </div>
+    <div class="kpi" style="border-top-color:#1877F2;">
+        <div class="number" style="color:#1877F2;">0</div>
+        <div class="label">Super-representados</div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Radar de Cobertura Temática</h2>
+    <div class="chart"><div>                            <div id="80556aaf-fd52-45e7-9612-ce3f8b53a568" class="plotly-graph-div" style="height:520px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("80556aaf-fd52-45e7-9612-ce3f8b53a568")) {                    Plotly.newPlot(                        "80556aaf-fd52-45e7-9612-ce3f8b53a568",                        [{"fill":"toself","fillcolor":"rgba(237,28,36,0.15)","hovertemplate":"\u003cb\u003e%{theta}\u003c\u002fb\u003e\u003cbr\u003eDiscursos: %{r:.1f}%\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#ED1C24","width":2.5},"name":"Discursos","r":[85.20710059171599,77.90927021696253,71.00591715976331,92.89940828402366,79.28994082840237,95.46351084812623,79.88165680473372,78.89546351084813,95.85798816568047,63.116370808678504,53.05719921104537,58.18540433925049,42.40631163708087,61.1439842209073,85.20710059171599],"theta":["Direitos e Igualdade","Social","Agricultura","Infraestrutura","Democracia","Economia","Educação","Saúde","Trabalho","Segurança","Meio Ambiente","Política Externa","Habitação","Cultura e Esporte","Direitos e Igualdade"],"type":"scatterpolar"},{"fill":"toself","fillcolor":"rgba(24,119,242,0.15)","hovertemplate":"\u003cb\u003e%{theta}\u003c\u002fb\u003e\u003cbr\u003eRedes: %{r:.1f}%\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1877F2","width":2.5},"name":"Redes Sociais","r":[13.5,10.100000000000001,4.7,27.500000000000004,14.0,30.4,15.0,19.6,37.400000000000006,13.100000000000001,10.6,16.7,4.5,32.2,13.5],"theta":["Direitos e Igualdade","Social","Agricultura","Infraestrutura","Democracia","Economia","Educação","Saúde","Trabalho","Segurança","Meio Ambiente","Política Externa","Habitação","Cultura e Esporte","Direitos e Igualdade"],"type":"scatterpolar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"polar":{"radialaxis":{"visible":true,"range":[0,100],"ticksuffix":"%"}},"margin":{"t":60,"b":40},"legend":{"x":0.85,"y":1.05},"title":{"text":"Radar: Cobertura Temática nos Discursos vs Redes Sociais"},"height":520},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> O radar revela visualmente onde a comunicação nas redes sociais
+        está descolada dos discursos. Áreas onde a linha vermelha (discursos) é muito maior que a azul (redes)
+        representam temas que o presidente aborda, mas que não chegam ao público digital.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Análise de Gap: Onde as Redes Ficam Devendo</h2>
+    <div class="chart"><div>                            <div id="e87e7e5f-6bfd-40e0-b775-137bd85bb349" class="plotly-graph-div" style="height:480px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("e87e7e5f-6bfd-40e0-b775-137bd85bb349")) {                    Plotly.newPlot(                        "e87e7e5f-6bfd-40e0-b775-137bd85bb349",                        [{"customdata":[[61.1439842209073,32.2],[42.40631163708087,4.5],[58.18540433925049,16.7],[53.05719921104537,10.6],[63.116370808678504,13.100000000000001],[95.85798816568047,37.400000000000006],[78.89546351084813,19.6],[79.88165680473372,15.0],[95.46351084812623,30.4],[79.28994082840237,14.0],[92.89940828402366,27.500000000000004],[71.00591715976331,4.7],[77.90927021696253,10.100000000000001],[85.20710059171599,13.5]],"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eGap: %{x:+.1f} pontos percentuais\u003cbr\u003eDiscursos: %{customdata[0]:.1f}%\u003cbr\u003eRedes: %{customdata[1]:.1f}%\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#ED1C24","#ED1C24","#ED1C24","#ED1C24","#ED1C24","#ED1C24","#ED1C24","#ED1C24","#ED1C24","#ED1C24","#ED1C24","#ED1C24","#ED1C24","#ED1C24"]},"orientation":"h","text":["+29pp","+38pp","+41pp","+42pp","+50pp","+58pp","+59pp","+65pp","+65pp","+65pp","+65pp","+66pp","+68pp","+72pp"],"textposition":"outside","x":{"dtype":"f8","bdata":"pLws86jxPECPnwwFAvRCQGw1ubohvkRAM5n1gIU6RUAO8UtwGAJJQLzGMFufOk1AhSCSv9GlTUAkqKkQbThQQC7pzY8QRFBA2vD5Y45SUECFaMPnj1lQQP4dkSWUk1BAxt5OFcvzUEDBGdciQe1RQA=="},"y":["Cultura e Esporte","Habitação","Política Externa","Meio Ambiente","Segurança","Trabalho","Saúde","Educação","Economia","Democracia","Infraestrutura","Agricultura","Social","Direitos e Igualdade"],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"shapes":[{"line":{"color":"black","width":1},"type":"line","x0":0,"x1":0,"xref":"x","y0":0,"y1":1,"yref":"y domain"},{"fillcolor":"rgba(237,28,36,0.05)","line":{"width":0},"type":"rect","x0":15,"x1":81.70710059171599,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"annotations":[{"showarrow":false,"text":"Lacuna crítica","x":81.70710059171599,"xanchor":"right","xref":"x","y":1,"yanchor":"top","yref":"y domain"}],"xaxis":{"title":{"text":"← Mais nas Redes | Mais nos Discursos →"},"zeroline":true},"margin":{"l":180,"t":60,"r":100},"title":{"text":"Gap de Cobertura: Discursos vs Redes Sociais (pontos percentuais)"},"height":480},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Barras vermelhas à direita são <strong>lacunas críticas</strong> —
+        temas amplamente discutidos pelo presidente mas praticamente ausentes das redes sociais.
+        Cada ponto percentual de gap é uma oportunidade perdida de comunicação com o eleitor.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Comparativo Lado a Lado por Tema</h2>
+    <div class="chart"><div>                            <div id="a85bc9dd-4892-4c4e-8c9b-26ea497a00a4" class="plotly-graph-div" style="height:520px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("a85bc9dd-4892-4c4e-8c9b-26ea497a00a4")) {                    Plotly.newPlot(                        "a85bc9dd-4892-4c4e-8c9b-26ea497a00a4",                        [{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eDiscursos: %{x:.1f}%\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24"},"name":"Discursos","opacity":0.85,"orientation":"h","text":["42%","53%","58%","61%","63%","71%","78%","79%","79%","80%","85%","93%","95%","96%"],"textposition":"outside","x":[42.40631163708087,53.05719921104537,58.18540433925049,61.1439842209073,63.116370808678504,71.00591715976331,77.90927021696253,78.89546351084813,79.28994082840237,79.88165680473372,85.20710059171599,92.89940828402366,95.46351084812623,95.85798816568047],"y":["Habitação","Meio Ambiente","Política Externa","Cultura e Esporte","Segurança","Agricultura","Social","Saúde","Democracia","Educação","Direitos e Igualdade","Infraestrutura","Economia","Trabalho"],"type":"bar"},{"hovertemplate":"\u003cb\u003e%{y}\u003c\u002fb\u003e\u003cbr\u003eRedes: %{x:.1f}%\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#1877F2"},"name":"Redes Sociais","opacity":0.85,"orientation":"h","text":["4%","11%","17%","32%","13%","5%","10%","20%","14%","15%","14%","28%","30%","37%"],"textposition":"outside","x":[4.5,10.6,16.7,32.2,13.100000000000001,4.7,10.100000000000001,19.6,14.0,15.0,13.5,27.500000000000004,30.4,37.400000000000006],"y":["Habitação","Meio Ambiente","Política Externa","Cultura e Esporte","Segurança","Agricultura","Social","Saúde","Democracia","Educação","Direitos e Igualdade","Infraestrutura","Economia","Trabalho"],"type":"bar"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"margin":{"l":180,"t":60},"xaxis":{"title":{"text":"% de publicações"},"ticksuffix":"%"},"legend":{"x":0.7,"y":1.05},"title":{"text":"Cobertura Temática: % de Discursos vs % de Posts que Abordam Cada Tema"},"barmode":"group","height":520},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Compare diretamente a presença de cada tema nos discursos vs nas redes.
+        Temas onde a barra azul é muito menor que a vermelha precisam de atenção imediata na estratégia digital.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Mapa de Alinhamento</h2>
+    <div class="chart"><div>                            <div id="6ffe6b34-7b6c-4ecb-9a9d-b36288e5de5e" class="plotly-graph-div" style="height:520px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("6ffe6b34-7b6c-4ecb-9a9d-b36288e5de5e")) {                    Plotly.newPlot(                        "6ffe6b34-7b6c-4ecb-9a9d-b36288e5de5e",                        [{"hovertemplate":"\u003cb\u003eDireitos e Igualdade\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 85.2%\u003cbr\u003eRedes: 13.5%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Direitos e Igualdade"],"textfont":{"size":10},"textposition":"top center","x":[85.20710059171599],"y":[13.5],"type":"scatter"},{"hovertemplate":"\u003cb\u003eSocial\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 77.9%\u003cbr\u003eRedes: 10.1%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Social"],"textfont":{"size":10},"textposition":"top center","x":[77.90927021696253],"y":[10.100000000000001],"type":"scatter"},{"hovertemplate":"\u003cb\u003eAgricultura\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 71.0%\u003cbr\u003eRedes: 4.7%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Agricultura"],"textfont":{"size":10},"textposition":"top center","x":[71.00591715976331],"y":[4.7],"type":"scatter"},{"hovertemplate":"\u003cb\u003eInfraestrutura\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 92.9%\u003cbr\u003eRedes: 27.5%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Infraestrutura"],"textfont":{"size":10},"textposition":"top center","x":[92.89940828402366],"y":[27.500000000000004],"type":"scatter"},{"hovertemplate":"\u003cb\u003eDemocracia\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 79.3%\u003cbr\u003eRedes: 14.0%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Democracia"],"textfont":{"size":10},"textposition":"top center","x":[79.28994082840237],"y":[14.0],"type":"scatter"},{"hovertemplate":"\u003cb\u003eEconomia\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 95.5%\u003cbr\u003eRedes: 30.4%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Economia"],"textfont":{"size":10},"textposition":"top center","x":[95.46351084812623],"y":[30.4],"type":"scatter"},{"hovertemplate":"\u003cb\u003eEducação\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 79.9%\u003cbr\u003eRedes: 15.0%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Educação"],"textfont":{"size":10},"textposition":"top center","x":[79.88165680473372],"y":[15.0],"type":"scatter"},{"hovertemplate":"\u003cb\u003eSaúde\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 78.9%\u003cbr\u003eRedes: 19.6%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Saúde"],"textfont":{"size":10},"textposition":"top center","x":[78.89546351084813],"y":[19.6],"type":"scatter"},{"hovertemplate":"\u003cb\u003eTrabalho\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 95.9%\u003cbr\u003eRedes: 37.4%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Trabalho"],"textfont":{"size":10},"textposition":"top center","x":[95.85798816568047],"y":[37.400000000000006],"type":"scatter"},{"hovertemplate":"\u003cb\u003eSegurança\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 63.1%\u003cbr\u003eRedes: 13.1%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Segurança"],"textfont":{"size":10},"textposition":"top center","x":[63.116370808678504],"y":[13.100000000000001],"type":"scatter"},{"hovertemplate":"\u003cb\u003eMeio Ambiente\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 53.1%\u003cbr\u003eRedes: 10.6%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Meio Ambiente"],"textfont":{"size":10},"textposition":"top center","x":[53.05719921104537],"y":[10.6],"type":"scatter"},{"hovertemplate":"\u003cb\u003ePolítica Externa\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 58.2%\u003cbr\u003eRedes: 16.7%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Política Externa"],"textfont":{"size":10},"textposition":"top center","x":[58.18540433925049],"y":[16.7],"type":"scatter"},{"hovertemplate":"\u003cb\u003eHabitação\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 42.4%\u003cbr\u003eRedes: 4.5%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Habitação"],"textfont":{"size":10},"textposition":"top center","x":[42.40631163708087],"y":[4.5],"type":"scatter"},{"hovertemplate":"\u003cb\u003eCultura e Esporte\u003c\u002fb\u003e\u003cbr\u003eDiscursos: 61.1%\u003cbr\u003eRedes: 32.2%\u003cbr\u003eStatus: Lacuna Crítica\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ED1C24","line":{"color":"white","width":1},"opacity":0.8,"size":14},"mode":"markers+text","showlegend":false,"text":["Cultura e Esporte"],"textfont":{"size":10},"textposition":"top center","x":[61.1439842209073],"y":[32.2],"type":"scatter"},{"line":{"color":"gray","dash":"dot","width":1},"mode":"lines","name":"Alinhamento perfeito","showlegend":true,"x":[0,100.85798816568047],"y":[0,100.85798816568047],"type":"scatter"}],                        {"template":{"layout":{"colorway":["#ED1C24","#D32F2F","#F44336","#EF5350","#2E7D32","#43A047","#66BB6A","#FFD600","#FFA000","#FF6F00","#5D4037","#455A64"],"font":{"color":"#1A1A1A","family":"Segoe UI, Roboto, sans-serif"},"hoverlabel":{"bgcolor":"#FFFFFF","bordercolor":"#ED1C24","font":{"size":13}},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","title":{"font":{"color":"#B71C1C","size":18}}}},"xaxis":{"title":{"text":"Presença nos Discursos (%)"},"range":[0,100.85798816568047]},"yaxis":{"title":{"text":"Presença nas Redes Sociais (%)"},"range":[0,100.85798816568047]},"margin":{"t":60},"title":{"text":"Mapa de Alinhamento: Discursos vs Redes Sociais"},"height":520,"annotations":[{"align":"left","font":{"color":"#666","size":10},"showarrow":false,"text":"Acima da linha = mais redes que discursos\u003cbr\u003eAbaixo = mais discursos que redes","x":0.02,"xref":"paper","y":0.98,"yref":"paper"}]},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Temas próximos da linha diagonal estão alinhados entre discursos e redes.
+        Temas <strong>abaixo da linha</strong> são os que precisam de mais conteúdo digital.
+        Temas acima da linha já têm boa presença nas redes.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Plano de Ação: Recomendações para Redes Sociais</h2>
+    <p style="font-size:14px; color:#555; margin-bottom:16px;">
+        Temas identificados com lacuna significativa entre discursos e redes sociais,
+        com sugestões concretas de conteúdo para cada um.
+    </p>
+    <div style="overflow-x:auto;">
+        <table style="width:100%%; border-collapse:collapse; font-size:13px;">
+            <tr style="background:#B71C1C; color:white;">
+                <th style="padding:10px; text-align:left; width:140px;">Tema</th>
+                <th style="padding:10px; text-align:center; width:80px;">Discursos</th>
+                <th style="padding:10px; text-align:center; width:80px;">Redes</th>
+                <th style="padding:10px; text-align:center; width:70px;">Gap</th>
+                <th style="padding:10px; text-align:left;">Sugestão de Conteúdo</th>
+            </tr>
+            <tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Direitos e Igualdade</td>
+            <td style="padding:10px; text-align:center;">85%</td>
+            <td style="padding:10px; text-align:center;">14%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+72pp</td>
+            <td style="padding:10px; font-size:12px;">Histórias de mulheres, quilombolas, indígenas beneficiados. Leis sancionadas.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Social</td>
+            <td style="padding:10px; text-align:center;">78%</td>
+            <td style="padding:10px; text-align:center;">10%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+68pp</td>
+            <td style="padding:10px; font-size:12px;">Histórias reais de famílias do Bolsa Família, saída do Mapa da Fome, dados de redução da pobreza.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Agricultura</td>
+            <td style="padding:10px; text-align:center;">71%</td>
+            <td style="padding:10px; text-align:center;">5%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+66pp</td>
+            <td style="padding:10px; font-size:12px;">Plano Safra, Pronaf, apoio ao agricultor familiar. Vídeos em propriedades rurais.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Infraestrutura</td>
+            <td style="padding:10px; text-align:center;">93%</td>
+            <td style="padding:10px; text-align:center;">28%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+65pp</td>
+            <td style="padding:10px; font-size:12px;">Postar antes/depois de obras, vídeos de inaugurações, mapas de investimentos por estado.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Democracia</td>
+            <td style="padding:10px; text-align:center;">79%</td>
+            <td style="padding:10px; text-align:center;">14%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+65pp</td>
+            <td style="padding:10px; font-size:12px;">Defesa das instituições, memória do 8 de janeiro, reformas democráticas.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Economia</td>
+            <td style="padding:10px; text-align:center;">95%</td>
+            <td style="padding:10px; text-align:center;">30%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+65pp</td>
+            <td style="padding:10px; font-size:12px;">Infográficos de emprego, PIB, exportações. Comparativos antes/depois do governo.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Educação</td>
+            <td style="padding:10px; text-align:center;">80%</td>
+            <td style="padding:10px; text-align:center;">15%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+65pp</td>
+            <td style="padding:10px; font-size:12px;">Depoimentos de beneficiários do Pé de Meia/ProUni, números de escolas/creches entregues.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Saúde</td>
+            <td style="padding:10px; text-align:center;">79%</td>
+            <td style="padding:10px; text-align:center;">20%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+59pp</td>
+            <td style="padding:10px; font-size:12px;">Mostrar entregas de UBS, ambulâncias, Farmácia Popular. Conteúdo com profissionais de saúde.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Trabalho</td>
+            <td style="padding:10px; text-align:center;">96%</td>
+            <td style="padding:10px; text-align:center;">37%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+58pp</td>
+            <td style="padding:10px; font-size:12px;">Dados de carteira assinada, salário mínimo, MEIs. Histórias de trabalhadores.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Segurança</td>
+            <td style="padding:10px; text-align:center;">63%</td>
+            <td style="padding:10px; text-align:center;">13%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+50pp</td>
+            <td style="padding:10px; font-size:12px;">Entregas de viaturas, investimentos na PRF/PF, dados de apreensões em fronteira.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Meio Ambiente</td>
+            <td style="padding:10px; text-align:center;">53%</td>
+            <td style="padding:10px; text-align:center;">11%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+42pp</td>
+            <td style="padding:10px; font-size:12px;">Dados de redução do desmatamento, COP30, transição energética. Vídeos da Amazônia.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Política Externa</td>
+            <td style="padding:10px; text-align:center;">58%</td>
+            <td style="padding:10px; text-align:center;">17%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+41pp</td>
+            <td style="padding:10px; font-size:12px;">Bastidores de cúpulas (G20, BRICS), fotos com líderes, resultados de acordos.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Habitação</td>
+            <td style="padding:10px; text-align:center;">42%</td>
+            <td style="padding:10px; text-align:center;">4%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+38pp</td>
+            <td style="padding:10px; font-size:12px;">Mostrar famílias recebendo chaves, números do MCMV, stories de mutirões.</td>
+        </tr><tr style="border-bottom:1px solid #eee;">
+            <td style="padding:10px; font-weight:bold;">🔴 Cultura e Esporte</td>
+            <td style="padding:10px; text-align:center;">61%</td>
+            <td style="padding:10px; text-align:center;">32%</td>
+            <td style="padding:10px; text-align:center; color:#ED1C24; font-weight:bold;">+29pp</td>
+            <td style="padding:10px; font-size:12px;">Eventos culturais, medalhas olímpicas, apoio a artistas. Lei Rouanet atualizada.</td>
+        </tr>
+        </table>
+    </div>
+    <div class="insight">
+        <strong>Para a campanha:</strong> Esta tabela é um plano de ação prático.
+        Priorize os temas com 🔴 (lacuna crítica) para produção imediata de conteúdo.
+        Os temas com 🟡 devem entrar no calendário editorial das próximas semanas.
+        Cada sugestão pode ser transformada em uma pauta para a equipe de redes sociais.
+    </div>
+</div>
+
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="logo-footer"><?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 999 532.5">
+  <!-- Generator: Adobe Illustrator 30.1.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 136)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #0b8fff;
+      }
+
+      .st1 {
+        isolation: isolate;
+      }
+
+      .st2 {
+        fill: #fff;
+      }
+
+      .st3 {
+        fill: #1a1a1a;
+        mix-blend-mode: multiply;
+        opacity: 0;
+      }
+
+      .st4 {
+        fill: #fcc200;
+      }
+
+      .st5 {
+        fill: #0b8f3b;
+      }
+    </style>
+  </defs>
+  <g class="st1">
+    <g id="Camada_1">
+      <g>
+        <g>
+          <path class="st2" d="M985.6,274.8c-8.9-14.8-21.1-25.6-36.7-32.4-15.6-6.8-33.6-9.4-54.2-7.9-17.5,1.3-33.1,5.3-47,11.9-9.5,4.5-17.7,9.8-24.9,15.8,2-8.7,4.5-16.9,7.4-24.7,9.1-23.9,22.9-44.7,41.6-62.2,18.7-17.5,42.9-32.7,72.7-45.5l-4.6-29.7c-51.4,5.2-95.5,19.2-132.5,42.1-37,22.8-65,50.4-84,82.7-19,32.3-28.5,65.5-28.5,99.5s6.2,55.3,18.5,77.1c12.3,21.8,30.1,38.2,53.2,49,23.1,10.8,50.4,15.1,81.9,12.7,31.2-2.3,58-9.7,80.6-22.1,22.6-12.4,39.9-28.3,51.9-47.7,12-19.4,18-40.5,18-63.3s-4.5-40.5-13.4-55.3ZM872.8,409.7c-5,10.4-12.8,16-23.4,16.8-7.2.5-13.1-2-17.7-7.6-4.6-5.6-8.3-16.1-11-31.5-2.7-15.4-4.1-37.2-4.1-65.4s.4-18.6,1.2-27.3c2.8-2.1,6-4,9.6-5.6,5.5-2.4,11.1-3.9,17-4.3,12.7-1,21.8,3.6,27.5,13.7,5.7,10.1,8.5,28.6,8.5,55.4s-2.5,45.5-7.4,55.8Z"/>
+          <path class="st2" d="M883.4,189c-.9-.2-2-.3-3.3-.2s-2.4.4-3.3.7-1.7,1.1-2.4,2c-.7,1-1.4,2.3-2,4.1l-9.7,28.6,9.5-.8,1.8-6.1,12.2-1,1.8,5.8,9.5-.8-9.7-27.1c-.6-1.7-1.3-3-2-3.8-.7-.9-1.5-1.4-2.4-1.7ZM876.3,209.6l3.8-12.6,3.8,12-7.5.6Z"/>
+          <path class="st2" d="M908.4,188.9c-.6-.8-1.3-1.3-2-1.6-.7-.3-1.5-.5-2.3-.4-1.4.1-2.5.7-3.4,1.7-.9,1-1.4,2.4-1.4,4.2v28.6l9-.7v-18.6l12.7,15.5h0c.7.9,1.4,1.4,2.3,1.8.9.4,1.8.5,2.7.4,1.5-.1,2.7-.7,3.6-1.7.9-1,1.4-2.3,1.4-4v-28.8l-9,.7v19.6l-13.6-16.6Z"/>
+          <path class="st2" d="M936.1,192.6c-1.5,2.7-2.2,5.8-2.2,9.1s.7,6.3,2.2,8.8c1.5,2.5,3.5,4.4,6.2,5.6,2.7,1.3,5.8,1.7,9.3,1.5,3.6-.3,6.6-1.3,9.3-2.9,2.6-1.7,4.7-3.9,6.1-6.6s2.1-5.8,2.1-9.2-.7-6.3-2.1-8.8c-1.4-2.5-3.4-4.4-6.1-5.6-2.6-1.2-5.7-1.7-9.3-1.4-3.6.3-6.7,1.3-9.3,2.9-2.7,1.7-4.7,3.9-6.2,6.6ZM944.2,196.2c.7-1.4,1.6-2.5,2.9-3.3,1.3-.8,2.8-1.3,4.6-1.4,1.8-.1,3.3,0,4.5.7,1.2.6,2.1,1.5,2.8,2.8.6,1.3.9,2.9.9,4.8s-.3,3.5-.9,4.9-1.5,2.5-2.8,3.2c-1.2.8-2.7,1.2-4.5,1.4-1.8.1-3.3,0-4.6-.7-1.3-.6-2.2-1.5-2.9-2.8-.7-1.3-1-2.8-1-4.7s.3-3.5,1-4.9Z"/>
+          <path class="st2" d="M988.5,206.6c-.7.5-1.9.9-3.6,1-1.7.1-3.1-.1-4.1-.8s-1.6-1.8-1.6-3.4l-9.3.7c0,3.8,1.2,6.7,3.7,8.6,2.4,1.9,6.1,2.7,11.1,2.3,4.5-.4,8-1.6,10.5-3.7,2.5-2.1,3.7-4.9,3.7-8.4s-.5-3.8-1.4-4.9c-.9-1.2-2.2-2-3.9-2.6-1.7-.6-4-1.1-6.9-1.6-.2,0-.4,0-.7,0h0s0,0,0,0c-1.6-.3-2.7-.5-3.5-.8-.8-.3-1.3-.6-1.6-1-.3-.4-.5-.9-.5-1.5,0-.9.3-1.5,1-2s1.6-.8,2.9-.9c1.5-.1,2.6.1,3.4.7.8.6,1.2,1.4,1.2,2.4l9-.7c0-2.1-.5-3.9-1.4-5.5-1-1.5-2.4-2.7-4.4-3.4-2-.8-4.5-1-7.6-.8-3.9.3-7.1,1.4-9.5,3.2-2.5,1.8-3.7,4.3-3.7,7.6s.5,4.1,1.4,5.4c.9,1.3,2.2,2.2,3.7,2.8,1.6.6,3.7,1.1,6.3,1.5.4,0,.8.1,1.2.2,1.7.3,2.9.6,3.8.9.8.3,1.4.6,1.7,1,.3.4.5.9.5,1.4,0,1-.4,1.7-1.1,2.2Z"/>
+        </g>
+        <path class="st2" d="M335.5,131.9c-.2-3.1-.5-6.2-.8-9.2-2.4-20.8-8.9-37.8-19.4-51.1-9.7-12.3-22.2-21.7-37.4-28.4-1.3-.6-2.6-1.1-3.9-1.6-5-2-10.3-3.7-15.8-5.1-24.4-6.2-53.5-8-87.4-5.5L0,43.9v372.1l89.5-6.8c26.5-2,48-25.1,48-51.7v-69.5l36.8-2.8c33-2.5,61.5-8.9,85.4-19.3,23.9-10.4,42.5-25.8,55.9-46.3,13.4-20.5,20.1-46.4,20.1-77.7s-.1-6.8-.3-10.1ZM231.9,146.3l-25.7,20.6c-2.5,2-3.4,5.3-2.4,8.3l10.2,30.5c2.3,6.8-5.3,12.6-11.3,8.7l-26.1-17c-2.7-1.8-6.3-1.6-8.9.4l-25.1,20.1c-5.8,4.7-14.2-1.1-11.9-8.2l9.4-29.5c1-3.2-.2-6.8-3.1-8.6l-25.3-16.5c-6.1-3.9-3.7-13.3,3.6-13.9l33-2.5c3.1-.2,5.7-2.3,6.6-5.3l10.1-31.8c2.2-7,12.1-7,14.4-.1l9.4,28.3c1.1,3.3,4.3,5.4,7.7,5.1l30.1-2.3c7.4-.6,11.1,8.8,5.3,13.4Z"/>
+        <path class="st3" d="M335.5,131.9l-61.5,4.6V41.6c1.3.5,2.6,1,3.9,1.6,15.2,6.7,27.7,16.1,37.4,28.4,10.6,13.3,17,30.3,19.4,51.1.3,3,.6,6.1.8,9.2Z"/>
+        <path class="st2" d="M392.1,115.5l-106,8V22.3L578.7.1c27.3-2.1,49.3,18.4,49.3,45.6v51.8l-106,8v270.9l-129.9,9.8V115.5Z"/>
+        <g>
+          <path class="st2" d="M166.8,342.3c2.4,1.2,5.3,1.7,8.5,1.4,3.2-.3,6-1.2,8.4-2.8,2.4-1.6,4.3-3.7,5.6-6.2,1.3-2.6,2-5.5,2-8.7s-.7-6-2-8.3c-1.3-2.4-3.2-4.1-5.6-5.3-2.4-1.2-5.2-1.6-8.4-1.4-3.2.3-6,1.2-8.5,2.7s-4.3,3.6-5.6,6.2c-1.3,2.6-2,5.5-2,8.6s.7,6,2,8.4c1.3,2.4,3.2,4.1,5.6,5.3ZM165.2,321.7c.9-1.9,2.3-3.5,4-4.6,1.7-1.1,3.8-1.8,6.1-2,2.3-.2,4.3.1,6,1s3,2.2,4,4c.9,1.8,1.4,3.9,1.4,6.5s-.5,4.8-1.4,6.7c-.9,1.9-2.2,3.4-4,4.5-1.7,1.1-3.7,1.8-6,1.9-2.3.2-4.3-.1-6.1-1s-3.1-2.1-4-3.9c-.9-1.8-1.4-3.9-1.4-6.5s.5-4.7,1.4-6.7Z"/>
+          <polygon class="st2" points="163.5 347.1 163.5 350.1 168.7 348.2 187.1 350.1 187.1 346.6 168.8 345.1 163.5 347.1"/>
+          <path class="st2" d="M201.7,339.8c1.9,1,4.4,1.4,7.6,1.2,3.2-.3,5.7-1.1,7.6-2.4,1.9-1.3,3.2-3.1,3.9-5.2.7-2.1,1.1-4.5,1.1-7.3v-18.4l-4.5.4v18c0,2.2-.2,4-.7,5.5-.5,1.5-1.3,2.8-2.5,3.7-1.2.9-2.8,1.5-4.9,1.7-2.1.2-3.7-.1-4.9-.9-1.2-.8-2.1-1.9-2.6-3.3-.5-1.5-.7-3.3-.7-5.4v-18l-4.5.4v18.4c0,2.8.4,5.1,1.1,7.1.8,2,2.1,3.5,4,4.5Z"/>
+          <path class="st2" d="M232.1,330.4l13.6-1.1,2.9,8.1,4.7-.4-10.8-28.3c-.3-.7-.6-1.3-.9-1.7-.4-.4-.7-.7-1.2-.8-.4-.1-.9-.2-1.5-.1s-1.1.2-1.6.4c-.4.2-.8.5-1.2,1-.4.5-.7,1.1-.9,1.9l-10.9,30.1,4.8-.4,2.9-8.5ZM239,310.6l5.4,15-10.9.9,5.5-15.9Z"/>
+          <path class="st2" d="M262.5,312.1l17.2,21.4h0c.5.6,1,1,1.5,1.3.5.2,1,.4,1.6.3.8,0,1.5-.4,2-.9.5-.6.7-1.3.7-2.2v-29.3l-4.5.4v25.1l-18-22.4c-.4-.5-.8-.9-1.2-1.1-.4-.2-.8-.3-1.3-.3-.7,0-1.3.3-1.8.8-.4.5-.7,1.2-.7,2.2v29.3l4.5-.4v-24.2Z"/>
+          <path class="st2" d="M311.9,331c2.7-1.2,4.9-3,6.7-5.5,1.8-2.5,2.7-5.8,2.7-9.8s-.9-6.9-2.7-9.1c-1.8-2.2-4.1-3.7-6.8-4.5-2.7-.8-5.6-1.1-8.6-.8l-9.6.8v31.8l9.6-.8c3-.2,5.9-.9,8.6-2.1ZM298.3,305.7l5.7-.5c2-.2,4,0,5.9.6,1.9.5,3.5,1.6,4.9,3.3,1.3,1.7,2,4,2,7s-.7,5.5-2,7.3c-1.3,1.8-2.9,3.2-4.9,4-1.9.8-3.9,1.3-5.9,1.5l-5.7.5v-23.6Z"/>
+          <path class="st2" d="M333,329c2.4,1.2,5.3,1.7,8.5,1.4,3.2-.3,6-1.2,8.4-2.8,2.4-1.6,4.3-3.7,5.6-6.2,1.3-2.6,2-5.5,2-8.7s-.7-6-2-8.3-3.2-4.1-5.6-5.3c-2.4-1.2-5.2-1.6-8.4-1.4-3.2.3-6,1.2-8.5,2.7s-4.3,3.6-5.6,6.2c-1.3,2.6-2,5.5-2,8.6s.7,6,2,8.4,3.2,4.1,5.6,5.3ZM331.4,308.4c.9-1.9,2.3-3.5,4-4.6s3.8-1.8,6.1-2c2.3-.2,4.3.1,6,1s3,2.2,4,4,1.4,3.9,1.4,6.5-.5,4.8-1.4,6.7c-.9,1.9-2.2,3.4-4,4.5s-3.7,1.8-6,1.9c-2.3.2-4.3-.1-6.1-1-1.7-.8-3.1-2.1-4-3.9-.9-1.8-1.4-3.9-1.4-6.5s.5-4.7,1.4-6.7Z"/>
+          <path class="st2" d="M166.8,387.8c2.4,1.2,5.3,1.7,8.5,1.4,3.2-.3,6-1.2,8.4-2.8,2.4-1.6,4.3-3.7,5.6-6.2,1.3-2.6,2-5.5,2-8.7s-.7-6-2-8.3c-1.3-2.4-3.2-4.1-5.6-5.3-2.4-1.2-5.2-1.6-8.4-1.4-3.2.3-6,1.2-8.5,2.7s-4.3,3.6-5.6,6.2c-1.3,2.6-2,5.5-2,8.6s.7,6,2,8.4c1.3,2.4,3.2,4.1,5.6,5.3ZM165.2,367.1c.9-1.9,2.3-3.5,4-4.6,1.7-1.1,3.8-1.8,6.1-2,2.3-.2,4.3.1,6,1s3,2.2,4,4c.9,1.8,1.4,3.9,1.4,6.5s-.5,4.8-1.4,6.7c-.9,1.9-2.2,3.4-4,4.5-1.7,1.1-3.7,1.8-6,1.9-2.3.2-4.3-.1-6.1-1s-3.1-2.1-4-3.9c-.9-1.8-1.4-3.9-1.4-6.5s.5-4.7,1.4-6.7Z"/>
+          <path class="st2" d="M208.5,386.1l4.5-.4v-10.8l9.2-.7c3.6-.3,6.4-1.4,8.5-3.4,2.1-2,3.1-4.6,3.1-8s-1-5.9-3.1-7.5c-2.1-1.7-4.9-2.4-8.5-2.1l-13.7,1.1v31.8ZM227.1,358.4c1.4,1,2,2.5,2,4.8s-.7,3.9-2,5c-1.4,1.2-3.3,1.8-5.7,2l-8.4.7v-13l8.4-.7c2.4-.2,4.3.2,5.7,1.1Z"/>
+          <path class="st2" d="M244.8,353c-2.4,1.6-4.3,3.6-5.6,6.2-1.3,2.6-2,5.5-2,8.6s.7,6,2,8.4c1.3,2.4,3.2,4.1,5.6,5.3,2.4,1.2,5.3,1.7,8.5,1.4,3.2-.3,6-1.2,8.4-2.8s4.3-3.7,5.6-6.2c1.3-2.6,2-5.5,2-8.7s-.7-6-2-8.3-3.2-4.1-5.6-5.3-5.2-1.7-8.4-1.4c-3.2.3-6,1.2-8.5,2.7ZM259.3,355.3c1.7.8,3,2.2,4,4,.9,1.8,1.4,3.9,1.4,6.5s-.5,4.8-1.4,6.7c-.9,1.9-2.2,3.4-4,4.5s-3.7,1.8-6,1.9-4.3-.1-6.1-1c-1.7-.8-3.1-2.1-4-3.9-.9-1.8-1.4-3.9-1.4-6.5s.5-4.7,1.4-6.7c.9-1.9,2.3-3.5,4-4.6,1.7-1.1,3.8-1.8,6.1-2s4.3.1,6,1Z"/>
+          <path class="st2" d="M285.1,375.4l-10.1-26.5-4.8.4,11.2,28.3c.3.8.6,1.4,1,1.8.3.4.7.7,1.1.8.4.1.9.2,1.5.1s1.1-.2,1.5-.4c.4-.2.8-.5,1.2-1,.4-.5.7-1.1,1-1.9l11.3-30.1-4.9.4-10.1,28.1Z"/>
+          <path class="st2" d="M331.1,368.8c1.3-2.6,2-5.5,2-8.7s-.7-6-2-8.3-3.2-4.1-5.6-5.3c-2.4-1.2-5.2-1.6-8.4-1.4-3.2.3-6,1.2-8.5,2.7s-4.3,3.6-5.6,6.2c-1.3,2.6-2,5.5-2,8.6s.7,6,2,8.4c1.3,2.4,3.2,4.1,5.6,5.3,2.4,1.2,5.3,1.7,8.5,1.4,3.2-.3,6-1.2,8.4-2.8,2.4-1.6,4.3-3.7,5.6-6.2ZM323.2,371.8c-1.7,1.1-3.7,1.8-6,1.9-2.3.2-4.3-.1-6.1-1-1.7-.8-3.1-2.1-4-3.9-.9-1.8-1.4-3.9-1.4-6.5s.5-4.7,1.4-6.7,2.3-3.5,4-4.6,3.8-1.8,6.1-2c2.3-.2,4.3.1,6,1,1.7.8,3,2.2,4,4s1.4,3.9,1.4,6.5-.5,4.8-1.4,6.7c-.9,1.9-2.2,3.4-4,4.5Z"/>
+          <path class="st2" d="M165.3,423.6l13.6-1.1,2.9,8.1,4.7-.4-10.8-28.3c-.3-.7-.6-1.3-.9-1.7-.4-.4-.7-.7-1.2-.8-.4-.1-.9-.2-1.5-.1s-1.1.2-1.6.4-.8.5-1.2,1c-.4.5-.7,1.1-.9,1.9l-10.9,30.1,4.8-.4,2.9-8.5ZM172.1,403.7l5.4,15-10.9.9,5.5-15.9Z"/>
+          <path class="st2" d="M187.5,414.2c0,3.2.7,6,2,8.4,1.3,2.4,3.2,4.1,5.6,5.3s5.3,1.7,8.5,1.4c2.8-.2,5.2-.9,7.4-2.1,2.2-1.2,4-2.8,5.4-4.7,1.4-2,2.4-4.2,2.9-6.7l-4.7.4c-.7,2.6-2,4.7-3.9,6.4-1.9,1.6-4.3,2.5-7.1,2.7-2.3.2-4.3-.1-6-1s-3.1-2.1-4-3.9c-.9-1.8-1.4-3.9-1.4-6.5s.5-4.7,1.4-6.7c.9-1.9,2.3-3.5,4-4.6,1.7-1.1,3.7-1.8,6-2,2.8-.2,5.1.3,7.1,1.6,1.9,1.3,3.2,3.2,3.9,5.8l4.7-.4c-.5-2.4-1.5-4.5-2.9-6.3-1.4-1.8-3.2-3.1-5.4-3.9-2.2-.9-4.7-1.2-7.4-1-3.2.3-6,1.2-8.5,2.7s-4.3,3.6-5.6,6.2c-1.3,2.6-2,5.5-2,8.6Z"/>
+          <path class="st2" d="M249.8,403c0-2-.4-3.7-1.3-5-.9-1.4-2.1-2.4-3.8-3-1.7-.6-3.7-.9-6-.7l-13.7,1.1v31.8l4.5-.4v-12.7l7.5-.6,8.1,12.1,5.2-.4-8.4-12.3c2-.5,3.7-1.4,5-2.7,1.9-1.8,2.9-4.2,2.9-7.2ZM243.4,407.7c-1.2,1-2.8,1.6-4.8,1.7l-9.1.7v-11.2l9.1-.7c2-.2,3.6.2,4.8,1.1,1.2.9,1.8,2.3,1.8,4.1s-.6,3.2-1.8,4.2Z"/>
+          <path class="st2" d="M278.1,418.8l-17.2,1.4v-10.2l15.3-1.2v-3.9l-15.3,1.2v-9.5l17.2-1.4v-4.1l-21.7,1.7v28.9c0,.8.3,1.5.8,2s1.2.7,2,.6l18.9-1.5v-4.1Z"/>
+          <path class="st2" d="M294,389.8l-9.6.8v31.8l9.6-.8c3-.2,5.9-.9,8.6-2.1s4.9-3,6.7-5.5c1.8-2.5,2.7-5.8,2.7-9.8s-.9-6.9-2.7-9.1c-1.8-2.2-4.1-3.7-6.8-4.5-2.7-.8-5.6-1.1-8.6-.8ZM305.4,397.8c1.3,1.7,2,4,2,7s-.7,5.5-2,7.3c-1.3,1.8-2.9,3.2-4.9,4-1.9.8-3.9,1.3-5.9,1.5l-5.7.5v-23.6l5.7-.5c2-.2,4,0,5.9.6s3.5,1.6,4.9,3.3Z"/>
+          <polygon class="st2" points="318.6 415.7 318.6 419.7 323.1 419.3 323.1 415.4 323.1 391.5 323.1 387.5 318.6 387.9 318.6 391.8 318.6 415.7"/>
+          <polygon class="st2" points="352.3 385.2 329 387 329 391.1 338.4 390.4 338.4 418.1 342.9 417.7 342.9 390 352.3 389.3 352.3 385.2"/>
+          <path class="st2" d="M355.2,416.7l2.9-8.5,13.6-1.1,2.9,8.1,4.7-.4-10.8-28.3c-.3-.7-.6-1.3-.9-1.7-.4-.4-.7-.7-1.2-.8-.4-.1-.9-.2-1.5-.1-.6,0-1.1.2-1.6.4-.4.2-.8.5-1.2,1-.4.5-.7,1.1-.9,1.9l-10.9,30.1,4.8-.4ZM365,388.3l5.4,15-10.9.9,5.5-15.9Z"/>
+          <path class="st2" d="M192.9,439.4c-3.3-1.6-7.2-2.2-11.7-1.8s-8.4,1.6-11.8,3.7c-3.4,2.1-6,4.9-7.8,8.3-1.8,3.4-2.8,7.3-2.8,11.5s.9,8,2.8,11.1c1.8,3.1,4.4,5.5,7.8,7.1,3.4,1.6,7.3,2.2,11.8,1.8s8.4-1.6,11.7-3.7c3.3-2.1,5.9-4.9,7.6-8.3,1.8-3.5,2.7-7.3,2.7-11.6s-.9-7.9-2.7-11.1c-1.8-3.1-4.3-5.5-7.6-7.1ZM190.4,464.8c-.8,1.7-1.9,3.1-3.5,4.1-1.5,1-3.4,1.5-5.7,1.7-2.2.2-4.2-.1-5.8-.8-1.6-.7-2.8-1.9-3.7-3.5-.8-1.6-1.3-3.6-1.3-6s.4-4.5,1.3-6.2c.8-1.8,2.1-3.1,3.7-4.1,1.6-1,3.5-1.6,5.8-1.8,2.2-.2,4.1.1,5.7.9,1.5.7,2.7,1.9,3.5,3.5.8,1.6,1.2,3.6,1.2,6.1s-.4,4.4-1.2,6.2Z"/>
+          <path class="st2" d="M223,477.3l22.5-1.8c3.2-.3,5.8-1,8-2.3,2.2-1.3,3.8-2.9,4.9-5,1.1-2,1.6-4.3,1.6-6.7s-1-6-2.9-7.8c-1.3-1.2-3.1-2-5.4-2.5,1.9-.6,3.4-1.5,4.3-2.5,1.4-1.6,2.1-3.6,2.1-6s-1.3-5.6-3.8-7.3c-2.5-1.7-6.3-2.3-11.3-1.9l-20.3,1.6v42.4ZM234.3,443.4l7.2-.6c2-.2,3.4,0,4.1.6.8.6,1.1,1.3,1.1,2.3s-.4,2-1.1,2.7-2.1,1.1-4.2,1.3l-7.2.6v-6.9ZM234.3,458.3l7.6-.6c2.4-.2,4.1,0,5.1.7,1,.6,1.5,1.7,1.5,3s-.5,2.4-1.5,3.2c-1,.8-2.7,1.3-5.1,1.5l-7.6.6v-8.5Z"/>
+          <path class="st2" d="M313.6,470l2.3-7.7,15.4-1.2,2.3,7.3,12-1-12.2-34.1c-.8-2.1-1.6-3.7-2.5-4.8-.9-1.1-1.9-1.8-3.1-2.1-1.1-.3-2.5-.4-4.2-.3-1.7.1-3.1.4-4.2.9-1.1.5-2.1,1.4-3.1,2.6-.9,1.2-1.8,3-2.5,5.2l-12.1,35.8-8.4-14.6c1.3-.7,2.5-1.5,3.5-2.4,2.9-2.7,4.4-6.3,4.4-10.7s-.7-5.6-2-7.7c-1.3-2-3.2-3.5-5.7-4.4-2.5-.9-5.5-1.2-9-.9l-19.3,1.5v42.4l11.4-.9v-13.9l4.9-.4,7.4,13.3,12.7-1h0s12-1,12-1ZM276.7,440.3l6.5-.5c2.1-.2,3.7.1,4.8.8,1.1.7,1.6,1.9,1.6,3.6s-.5,2.9-1.6,3.7c-1.1.9-2.7,1.4-4.8,1.6l-6.5.5v-9.7ZM323.6,436.6l4.7,15.1-9.5.8,4.7-15.8Z"/>
+          <path class="st2" d="M380.9,445.1c-1.2-1.5-2.8-2.6-4.9-3.3-2.1-.7-5-1.4-8.7-2-.3,0-.6,0-.8-.1h0s0,0,0,0c-2-.3-3.4-.7-4.4-1-1-.3-1.7-.7-2.1-1.2s-.6-1.1-.6-1.9c0-1.1.4-1.9,1.2-2.5.8-.6,2-1,3.6-1.1,1.9-.2,3.3.1,4.3.9,1,.7,1.5,1.7,1.5,3l11.3-.9c0-2.7-.6-5-1.8-6.9-1.2-1.9-3.1-3.4-5.6-4.3-2.5-.9-5.7-1.3-9.6-1-4.9.4-8.9,1.7-12,4-3.1,2.3-4.6,5.5-4.6,9.5s.6,5.2,1.7,6.8c1.2,1.6,2.7,2.8,4.7,3.5,2,.7,4.6,1.3,8,1.9.5,0,1,.2,1.5.2,2.1.4,3.7.7,4.8,1.1,1.1.4,1.8.8,2.2,1.3.4.5.6,1.1.6,1.8,0,1.2-.5,2.1-1.4,2.8-.9.7-2.4,1.1-4.5,1.2-2.2.2-3.9-.1-5.2-.9-1.3-.8-2-2.2-2-4.3l-11.7.9c0,4.8,1.5,8.4,4.6,10.8s7.7,3.3,14,2.9c5.7-.5,10.1-2,13.2-4.7,3.1-2.7,4.7-6.2,4.7-10.5s-.6-4.7-1.8-6.2Z"/>
+          <polygon class="st2" points="399.4 453.5 399.4 430.5 399.4 420.8 388 421.7 388 431.4 388 454.4 388 464.1 399.4 463.2 399.4 453.5"/>
+          <path class="st2" d="M434.4,450.1l-16.1,1.3v-32.1l-11.4.9v35c0,2.6.6,4.4,1.7,5.5,1.2,1.1,3,1.5,5.6,1.3l20.2-1.6v-10.3Z"/>
+          <path class="st2" d="M186.8,490.1c-.9-1.1-1.9-1.8-3.1-2.1-1.1-.3-2.5-.4-4.2-.3-1.7.1-3.1.4-4.2.9-1.1.5-2.1,1.4-3.1,2.6-.9,1.2-1.8,3-2.5,5.2l-12.2,36,12-1,2.3-7.7,15.4-1.2,2.3,7.3,12-1-12.2-34.1c-.8-2.1-1.6-3.7-2.5-4.8ZM174.8,513.9l4.7-15.8,4.7,15.1-9.5.8Z"/>
+          <path class="st2" d="M230.3,514.7c-1.8,1.4-4,2.3-6.8,2.5-2.2.2-4.2-.1-5.8-.8-1.6-.7-2.8-1.9-3.7-3.5s-1.3-3.6-1.3-6,.4-4.5,1.3-6.2c.8-1.8,2.1-3.1,3.7-4.1,1.6-1,3.5-1.6,5.8-1.8,2.8-.2,5,.2,6.8,1.4,1.8,1.2,2.9,3,3.5,5.4l11.8-.9c-.5-3.6-1.7-6.7-3.6-9.3-1.9-2.6-4.5-4.5-7.6-5.8-3.2-1.3-6.8-1.7-10.8-1.4-4.5.4-8.4,1.6-11.8,3.7-3.4,2.1-6,4.9-7.8,8.3-1.8,3.4-2.8,7.3-2.8,11.5s.9,8,2.8,11.1c1.8,3.1,4.4,5.5,7.8,7.1,3.4,1.6,7.3,2.2,11.8,1.8,4-.3,7.6-1.4,10.8-3.1,3.1-1.8,5.7-4.1,7.6-7,1.9-2.9,3.2-6.1,3.7-9.8l-11.9.9c-.6,2.5-1.7,4.4-3.5,5.9Z"/>
+          <path class="st2" d="M282.5,482.2c-3.3-1.6-7.2-2.2-11.7-1.8s-8.4,1.6-11.8,3.7c-3.4,2.1-6,4.9-7.8,8.3-1.8,3.4-2.8,7.3-2.8,11.5s.9,8,2.8,11.1c1.8,3.1,4.4,5.5,7.8,7.1,3.4,1.6,7.3,2.2,11.8,1.8s8.4-1.6,11.7-3.7c3.3-2.1,5.9-4.9,7.6-8.3,1.8-3.5,2.7-7.3,2.7-11.6s-.9-7.9-2.7-11.1c-1.8-3.1-4.3-5.5-7.6-7.1ZM279.9,507.6c-.8,1.7-1.9,3.1-3.5,4.1-1.5,1-3.4,1.5-5.7,1.7-2.2.2-4.2-.1-5.8-.8-1.6-.7-2.8-1.9-3.7-3.5-.8-1.6-1.3-3.6-1.3-6s.4-4.5,1.3-6.2c.8-1.8,2.1-3.1,3.7-4.1,1.6-1,3.5-1.6,5.8-1.8,2.2-.2,4.1.1,5.7.9,1.5.7,2.7,1.9,3.5,3.5.8,1.6,1.2,3.6,1.2,6.1s-.4,4.4-1.2,6.2Z"/>
+          <path class="st2" d="M326.8,501.2l-17.1-20.9c-.8-.9-1.7-1.6-2.6-2.1-.9-.4-1.9-.6-2.9-.5-1.8.1-3.2.8-4.3,2.1-1.1,1.3-1.7,3-1.7,5.3v36.1l11.4-.9v-23.4l16,19.5v.2c1,.9,1.9,1.6,3.1,2,1.1.5,2.2.6,3.4.5,1.8-.1,3.3-.9,4.5-2.1,1.2-1.3,1.8-2.9,1.8-5v-36.3l-11.4.9v24.7Z"/>
+          <polygon class="st2" points="342.9 485.6 353.7 484.7 353.7 516.8 365.1 515.9 365.1 483.8 375.8 482.9 375.8 472.6 342.9 475.3 342.9 485.6"/>
+          <path class="st2" d="M380.5,507.3c0,2.1.7,3.9,2.1,5.1,1.4,1.3,3.1,1.8,5.2,1.7l23.2-1.9v-10.3l-19.1,1.5v-6.6l16.5-1.3v-8.8l-16.5,1.3v-6.4l19.1-1.5v-10.3l-30.5,2.4v35Z"/>
+          <path class="st2" d="M443.6,497.7c-1.8,1.4-4,2.3-6.8,2.5-2.2.2-4.2-.1-5.8-.8-1.6-.7-2.8-1.9-3.7-3.5s-1.3-3.6-1.3-6,.4-4.5,1.3-6.2c.8-1.8,2.1-3.1,3.7-4.1,1.6-1,3.5-1.6,5.8-1.8,2.8-.2,5,.2,6.8,1.4,1.8,1.2,2.9,3,3.5,5.4l11.8-.9c-.5-3.6-1.7-6.7-3.6-9.3-1.9-2.6-4.5-4.5-7.6-5.8-3.2-1.3-6.8-1.7-10.8-1.4-4.5.4-8.4,1.6-11.8,3.7-3.4,2.1-6,4.9-7.8,8.3-1.8,3.4-2.8,7.3-2.8,11.5s.9,8,2.8,11.1c1.8,3.1,4.4,5.5,7.8,7.1,3.4,1.6,7.3,2.2,11.8,1.8,4-.3,7.6-1.4,10.8-3.1,3.1-1.8,5.7-4.1,7.6-7,1.9-2.9,3.2-6.1,3.7-9.8l-11.9.9c-.6,2.5-1.7,4.4-3.5,5.9Z"/>
+          <path class="st2" d="M494.1,473.5v-10.3l-30.5,2.4v35c0,2.1.7,3.9,2.1,5.1,1.4,1.3,3.1,1.8,5.2,1.7l23.2-1.9v-10.3l-19.1,1.5v-6.6l16.5-1.3v-8.8l-16.5,1.3v-6.4l19.1-1.5Z"/>
+        </g>
+        <path class="st5" d="M598.9,402.3l-179.7,13.2v-32.7l182.6-250.3,95-7.1v228.5l48.2-2.9v40.1l-48.2,3.6v68.1l-61.3,4.6c-22.7,1.7-36.6-15.1-36.6-37.6v-27.3Z"/>
+        <polygon class="st4" points="419.2 385.5 600.4 371.8 602.1 132.9 419.2 385.5"/>
+        <path class="st0" d="M508.6,344.6c36.9-2.8,66.7-34.9,66.7-71.8s-13.8-45.8-34.2-55.7l-80.3,111c12.1,11.5,29,17.9,47.7,16.5Z"/>
+      </g>
+    </g>
+  </g>
+</svg></div>
+    <div>Análise Estratégica de Discursos — Dados públicos de gov.br</div>
+    <div style="margin-top:4px; opacity:0.6;">Gerado automaticamente em 20/03/2026 13:44</div>
+</div>
+
+</body>
+</html>
